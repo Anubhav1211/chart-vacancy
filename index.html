@@ -1,0 +1,229 @@
+<!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chart Vacancy Finder — Chart banne ke baad khali berth dekho</title>
+<meta name="description" content="Train chart kab banega jaano, ek tap mein IRCTC par khali berth dekho aur ticket book karo.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#eef4ff;color:#14213d}
+header{background:linear-gradient(135deg,#0b5cad,#00a6a6);color:#fff;padding:22px 16px 18px;text-align:center}
+header h1{margin:0;font-size:30px}header p{margin:6px 0 0;opacity:.95}
+.wrap{max-width:920px;margin:0 auto;padding:14px}
+.steps{display:flex;gap:8px;margin:12px 0}.step{flex:1;background:#fff;border-radius:14px;padding:10px;text-align:center;font-weight:600;font-size:14px;box-shadow:0 2px 8px #0001}
+.step b{display:block;font-size:20px}
+.card{background:#fff;border-radius:18px;padding:16px;box-shadow:0 4px 18px #0002;margin:12px 0}
+label{font-size:13px;font-weight:700;color:#0b5cad}
+input,select{width:100%;padding:13px;border:2px solid #c9dcff;border-radius:12px;font-size:16px;margin:4px 0 10px;background:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.btn{display:block;width:100%;padding:15px;border:0;border-radius:14px;font-size:18px;font-weight:800;cursor:pointer;text-align:center;text-decoration:none}
+.yellow{background:#ffc400;color:#231900}.green{background:#0a9d58;color:#fff}.blue{background:#0b5cad;color:#fff}.wa{background:#25d366;color:#063}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.chip{border:0;background:#e3efff;color:#0b3d73;padding:9px 13px;border-radius:999px;font-weight:700;cursor:pointer}
+.chip.on{background:#0b5cad;color:#fff}
+.sugg{position:relative}.list{position:absolute;z-index:5;left:0;right:0;background:#fff;border:1px solid #c9dcff;border-radius:12px;overflow:hidden;box-shadow:0 8px 24px #0003}
+.list div{padding:11px 13px;cursor:pointer}.list div:hover{background:#eef4ff}
+.train{background:#fff;border-radius:16px;padding:14px;margin:10px 0;box-shadow:0 3px 12px #0001;cursor:pointer;border-left:8px solid #ff8f00}
+.train.ready{border-left-color:#0a9d58}.train.next{outline:3px solid #ffc400}
+.tnum{font-size:20px;font-weight:900}.ready .tnum{color:#087f45}.train:not(.ready) .tnum{color:#d96c00}
+.badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:800;color:#fff;background:#ff8f00}
+.ready .badge{background:#0a9d58}.times{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:17px}
+.times small{display:block;color:#5a6b8c;font-size:12px}.dur{color:#7b2d8b;font-weight:800;font-size:14px;text-align:center}
+.stats{display:flex;gap:8px;flex-wrap:wrap}.stat{flex:1;min-width:120px;background:#fff3d6;border-radius:14px;padding:10px;text-align:center;font-weight:700}
+.modal{position:fixed;inset:0;background:#0008;display:none;z-index:20;overflow:auto}.sheet{background:#fff;max-width:760px;margin:24px auto;border-radius:20px;padding:18px}
+.close{float:right;border:0;background:#ffe1e1;border-radius:50%;width:38px;height:38px;font-size:18px;cursor:pointer}
+.tl{border-left:3px solid #c9dcff;margin:12px 0 12px 8px;padding-left:16px}.tl div{margin:8px 0}
+.copy{background:#eef4ff;border:1px dashed #0b5cad;border-radius:10px;padding:9px 12px;font-weight:700;cursor:pointer}
+.coach{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.berth{border-radius:10px;padding:9px;text-align:center;color:#fff;font-weight:800;font-size:13px}
+.lb{background:#0a9d58}.mb{background:#0b5cad}.ub{background:#7b2d8b}.slb{background:#e91e63}.sub{background:#ff8f00}
+.note{background:#fff8e1;border:1px solid #ffc400;border-radius:14px;padding:12px;font-size:14px}
+h2{margin:4px 0 10px}.muted{color:#5a6b8c;font-size:14px}.row{display:flex;gap:8px;flex-wrap:wrap}.row .btn{flex:1;min-width:150px;font-size:16px;padding:13px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><h1>🚂 Chart Vacancy Finder</h1><p>Chart banne ke baad khali berth dekho, ek tap mein IRCTC par book karo</p></header>
+<div class="wrap">
+<div class="steps"><div class="step"><b>1️⃣</b>Route chuno</div><div class="step"><b>2️⃣</b>Chart dekho</div><div class="step"><b>3️⃣</b>Berth book karo</div></div>
+
+<div class="card"><h2>Train dhundho</h2>
+<div class="grid">
+<div class="sugg"><label>Kahan se (From)</label><input id="from" placeholder="Station ka naam ya code" autocomplete="off"><div class="list" id="fromList"></div></div>
+<div class="sugg"><label>Kahan tak (To)</label><input id="to" placeholder="Station ka naam ya code" autocomplete="off"><div class="list" id="toList"></div></div>
+</div>
+<div class="grid"><div><label>Yatra ki tareekh</label><input type="date" id="date"></div>
+<div><label>Ya train number se dhundho</label><input id="tnum" placeholder="Jaise 12951" inputmode="numeric"></div></div>
+<button class="btn yellow" id="search">🔍 Trains dekho</button>
+<div class="chips" id="popular"></div>
+<div class="chips" id="saved"></div>
+<p class="muted" id="loadmsg">Train data load ho raha hai…</p></div>
+
+<div class="card"><h2>⏰ Tatkal timer</h2><p id="tatkal" style="font-size:17px;font-weight:700"></p>
+<div class="row"><a class="btn blue" target="_blank" rel="noopener" href="https://www.indianrail.gov.in/enquiry/PNR/PnrEnquiry.html?locale=en">🎫 PNR status</a>
+<a class="btn blue" target="_blank" rel="noopener" href="https://enquiry.indianrail.gov.in/mntes/">📍 Live train (NTES)</a></div></div>
+
+<div id="results"></div>
+<div id="break"></div>
+
+<div class="card"><h2>🛏️ Coach berth layout</h2><div class="coach" id="coach"></div>
+<p class="muted">LB = Lower, MB = Middle, UB = Upper, SL = Side Lower, SU = Side Upper. Sleeper coach mein aam taur par 72 berth hoti hain.</p></div>
+
+<div class="card"><h2>📚 Class code guide</h2><p><b>SL</b> Sleeper · <b>3A</b> Third AC · <b>2A</b> Second AC · <b>1A</b> First AC · <b>CC</b> Chair Car · <b>FC</b> First Class</p>
+<h2>WL aur Vikalp kya hai?</h2><p><b>WL (Waiting List)</b> matlab seat pakki nahi, chart banne par confirm ho sakti hai. <b>Vikalp</b> IRCTC ka option hai jisme seat na mile to dusri train mein confirm seat mil sakti hai — booking ke time IRCTC par chun sakte ho.</p>
+<h2>Guide</h2><p>Pehla chart train ke origin se nikalne ke lagbhag 10 ghante pehle (ya pichhli raat 8 baje) banta hai, final chart 30 minute pehle. Chart banne ke baad khali berth IRCTC par current booking mein ya TTE se mil sakti hai. Bina ticket/permission ke khali berth par mat baitho — pehle TTE se puchho.</p></div>
+
+<div class="note">⚠️ <b>Sach note:</b> Train timing free open data (DataMeet, CC0) se hai, purani ho sakti hai aur running days nahi diye gaye — yatra se pehle IRCTC par confirm karo. Khali berth aur booking hamesha IRCTC par hi hogi; ye site sirf raasta dikhati hai.</div>
+</div>
+
+<div class="modal" id="modal"><div class="sheet"><button class="close" id="close">✕</button><div id="detail"></div></div></div>
+
+<script>
+let D=null,fromCode=null,toCode=null,lastResults=[];
+const $=id=>document.getElementById(id);
+const fmt=m=>m<0?'—':String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const stName=i=>D.stations[i][1]+' ('+D.stations[i][0]+')';
+$('date').value=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'});
+Promise.all(['stations','trains','sched-0','sched-1','sched-2','sched-3','sched-4','sched-5'].map(n=>fetch('data/'+n+'.json').then(r=>r.json()))).then(p=>{D={stations:p[0],trains:p[1],schedules:Object.assign({},...p.slice(2))};$('loadmsg').textContent=D.stations.length.toLocaleString()+' station, '+Object.keys(D.trains).length.toLocaleString()+' trains taiyaar hain.';init();})
+.catch(()=>$('loadmsg').textContent='Data load nahi hua, internet check karke refresh karo.');
+
+function suggest(input,list,set){
+ input.addEventListener('input',()=>{set(null);const q=input.value.trim().toLowerCase();list.innerHTML='';
+  if(!D||q.length<2)return;
+  D.stations.filter(s=>s[0].toLowerCase()===q||s[1].toLowerCase().includes(q)).slice(0,8).forEach(s=>{
+   const div=document.createElement('div');div.textContent=s[1]+' ('+s[0]+')';
+   div.onclick=()=>{input.value=div.textContent;set(s[0]);list.innerHTML='';};list.appendChild(div);});});
+}
+suggest($('from'),$('fromList'),c=>fromCode=c);suggest($('to'),$('toList'),c=>toCode=c);
+function codeOf(v){const m=v.match(/\(([A-Z0-9-]+)\)\s*$/);if(m)return m[1];
+ const s=D.stations.find(s=>s[0].toLowerCase()===v.trim().toLowerCase()||s[1].toLowerCase()===v.trim().toLowerCase());return s?s[0]:null;}
+
+const popular=[['Karnal','Delhi','KUN','DLI'],['Karnal','New Delhi','KUN','NDLS'],['Delhi','Mumbai','DLI','MMCT'],['Delhi','Patna','DLI','PNBE'],['Lucknow','Delhi','LKO','DLI'],['Jaipur','Delhi','JP','DLI']];
+function init(){
+ popular.forEach(p=>{const b=document.createElement('button');b.className='chip';b.textContent=p[0]+' → '+p[1];
+  b.onclick=()=>setRoute(p[2],p[3]);$('popular').appendChild(b);});
+ renderSaved();
+ const berths=[['LB','lb'],['MB','mb'],['UB','ub'],['SL','slb'],['LB','lb'],['MB','mb'],['UB','ub'],['SU','sub']];
+ $('coach').innerHTML=berths.map((b,i)=>`<div class="berth ${b[1]}">${i+1} ${b[0]}</div>`).join('');
+}
+function setRoute(f,t){fromCode=f;toCode=t;
+ const fn=D.stations.find(s=>s[0]===f),tn=D.stations.find(s=>s[0]===t);
+ $('from').value=fn?fn[1]+' ('+f+')':f;$('to').value=tn?tn[1]+' ('+t+')':t;search();}
+function renderSaved(){const s=JSON.parse(localStorage.getItem('cv-saved')||'[]'),r=JSON.parse(localStorage.getItem('cv-recent')||'[]');
+ $('saved').innerHTML='';
+ [...s.map(x=>['⭐ ',x]),...r.map(x=>['🕘 ',x])].slice(0,8).forEach(([ic,x])=>{
+  const b=document.createElement('button');b.className='chip';b.textContent=ic+x[0]+' → '+x[1];
+  b.onclick=()=>setRoute(x[0],x[1]);$('saved').appendChild(b);});}
+function remember(f,t){let r=JSON.parse(localStorage.getItem('cv-recent')||'[]').filter(x=>x[0]!==f||x[1]!==t);
+ r.unshift([f,t]);localStorage.setItem('cv-recent',JSON.stringify(r.slice(0,5)));renderSaved();}
+
+function chartTimes(num,boardDay){
+ const t=D.trains[num];const dep=t[3];const origin=new Date($('date').value+'T'+(dep||'00:00')+':00');
+ origin.setDate(origin.getDate()-(boardDay-1));
+ let first=new Date(origin.getTime()-10*3600e3);
+ const prevNight=new Date(origin);prevNight.setDate(prevNight.getDate()-1);prevNight.setHours(20,0,0,0);
+ if(prevNight<first&&origin.getHours()<14)first=prevNight;
+ return{origin,first,final:new Date(origin.getTime()-30*60e3)};}
+function statusText(c){const now=new Date();
+ if(now>=c.final)return['Chart ban gaya hoga — abhi khali berth dekho',true];
+ if(now>=c.first)return['Pehla chart ban gaya hoga — khali berth dekho',true];
+ const h=(c.first-now)/3600e3;
+ return['Chart '+(h<1?Math.round(h*60)+' minute':h.toFixed(1)+' ghante')+' mein banega ('+c.first.toLocaleString('hi-IN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+')',false];}
+
+function findTrains(f,t){
+ const fi=D.stations.findIndex(s=>s[0]===f),ti=D.stations.findIndex(s=>s[0]===t),out=[];
+ if(fi<0||ti<0)return out;
+ for(const num in D.schedules){const stops=D.schedules[num];
+  const a=stops.findIndex(s=>s[0]===fi),b=stops.findIndex(s=>s[0]===ti);
+  if(a>=0&&b>a){const dep=stops[a][2]>=0?stops[a][2]:stops[a][1],arr=stops[b][1]>=0?stops[b][1]:stops[b][2];
+   const dur=(stops[b][3]-stops[a][3])*1440+arr-dep;
+   out.push({num,dep,arr,dur,boardDay:stops[a][3],arrDay:stops[b][3],a,b});}}
+ return out.sort((x,y)=>x.dep-y.dep);}
+
+let sortMode='dep',timeFilter='all',hideGone=false;
+function search(){
+ if(!D)return;
+ const tn=$('tnum').value.trim();
+ if(tn){if(D.trains[tn])return openDetail(tn,1);alert('Ye train number nahi mila.');return;}
+ fromCode=fromCode||codeOf($('from').value);toCode=toCode||codeOf($('to').value);
+ if(!fromCode||!toCode){alert('Pehle dono station list se chuno.');return;}
+ remember(fromCode,toCode);
+ lastResults=findTrains(fromCode,toCode);render();renderBreak();}
+$('search').onclick=search;
+
+function render(){
+ const today=$('date').value===new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'});
+ const nowM=new Date().getHours()*60+new Date().getMinutes();
+ let list=[...lastResults];
+ if(hideGone&&today)list=list.filter(x=>x.dep>=nowM);
+ if(timeFilter!=='all'){const[a,b]=timeFilter.split('-').map(Number);list=list.filter(x=>x.dep>=a*60&&x.dep<b*60);}
+ if(sortMode==='dur')list.sort((x,y)=>x.dur-y.dur);else list.sort((x,y)=>x.dep-y.dep);
+ const ready=list.filter(x=>statusText(chartTimes(x.num,x.boardDay))[1]).length;
+ const fastest=list.length?[...list].sort((x,y)=>x.dur-y.dur)[0]:null;
+ const next=today?list.find(x=>x.dep>=nowM):null;
+ let h=`<div class="stats"><div class="stat">${list.length} trains</div><div class="stat">${ready} ka chart ban gaya</div>`+
+  (fastest?`<div class="stat">Sabse tez: ${fastest.num}</div>`:'')+(next?`<div class="stat">Agli train ${fmt(next.dep)}</div>`:'')+`</div>`;
+ h+=`<div class="chips">
+  <button class="chip ${sortMode==='dep'?'on':''}" onclick="sortMode='dep';render()">Samay se sort</button>
+  <button class="chip ${sortMode==='dur'?'on':''}" onclick="sortMode='dur';render()">Sabse tez pehle</button>
+  ${[['all','Saara din'],['0-6','Raat'],['6-12','Subah'],['12-18','Dopahar'],['18-24','Shaam']].map(f=>`<button class="chip ${timeFilter===f[0]?'on':''}" onclick="timeFilter='${f[0]}';render()">${f[1]}</button>`).join('')}
+  <button class="chip ${hideGone?'on':''}" onclick="hideGone=!hideGone;render()">Nikal chuki chhupao</button>
+  <button class="chip" onclick="saveRoute()">⭐ Route save karo</button></div>`;
+ if(!list.length)h+='<div class="card">Is route par seedhi train nahi mili. Neeche break journey dekho.</div>';
+ h+=list.map(x=>{const t=D.trains[x.num],[txt,ok]=statusText(chartTimes(x.num,x.boardDay));
+  return`<div class="train ${ok?'ready':''} ${next&&x.num===next.num?'next':''}" onclick="openDetail('${x.num}',${x.boardDay})">
+   <span class="tnum">${x.num}</span> <b>${t[0]}</b> ${next&&x.num===next.num?'⭐ Agli train':''}<br>
+   <span class="badge">${txt}</span> <span class="muted">${t[5].join(' · ')}</span>
+   <div class="times"><div>${fmt(x.dep)}<small>${fromCode}</small></div>
+   <div class="dur">— ${Math.floor(x.dur/60)}h ${x.dur%60}m —</div>
+   <div>${fmt(x.arr)}${x.arrDay>x.boardDay?' <small>+'+(x.arrDay-x.boardDay)+' din</small>':''}<small>${toCode}</small></div></div></div>`;}).join('');
+ $('results').innerHTML=h;
+ $('results').scrollIntoView({behavior:'smooth'});}
+function saveRoute(){let s=JSON.parse(localStorage.getItem('cv-saved')||'[]');
+ if(!s.some(x=>x[0]===fromCode&&x[1]===toCode))s.unshift([fromCode,toCode]);
+ localStorage.setItem('cv-saved',JSON.stringify(s.slice(0,8)));renderSaved();alert('Route save ho gaya ⭐');}
+
+function renderBreak(){
+ const first=findTrains(fromCode,toCode);
+ const fi=D.stations.findIndex(s=>s[0]===fromCode),ti=D.stations.findIndex(s=>s[0]===toCode);
+ const opts=[];
+ for(const num in D.schedules){const stops=D.schedules[num];const a=stops.findIndex(s=>s[0]===fi);
+  if(a<0)continue;
+  for(let i=a+1;i<stops.length&&opts.length<40;i++){const mid=stops[i][0];if(mid===ti)continue;
+   const arr1=stops[i][1]>=0?stops[i][1]:stops[i][2];const day1=stops[i][3];
+   const second=findTrains(D.stations[mid][0],toCode).find(y=>{
+     const depAbs=(y.boardDay-1)*1440+y.dep,arrAbs=(day1-stops[a][3])*1440+arr1;
+     return depAbs>=arrAbs+30&&depAbs<arrAbs+720;});
+   if(second){opts.push({n1:num,mid:D.stations[mid],arr1,n2:second.num,dep2:second.dep});break;}}}
+ $('break').innerHTML=opts.length?`<div class="card"><h2>🔀 Break journey (1 change)</h2>`+
+  opts.slice(0,6).map(o=>`<p><b>${o.n1}</b> se <b>${o.mid[1]} (${o.mid[0]})</b> ${fmt(o.arr1)} pahuncho, phir <b>${o.n2}</b> ${fmt(o.dep2)} pakdo.</p>`).join('')+
+  `<p class="muted">Dono train ka chart alag-alag check karna hoga.</p></div>`:'';}
+
+function openDetail(num,boardDay){
+ const t=D.trains[num],c=chartTimes(num,boardDay),[txt,ok]=statusText(c);
+ const stops=D.schedules[num];
+ const dateStr=$('date').value;
+ $('detail').innerHTML=`<h2><span class="tnum" style="color:${ok?'#087f45':'#d96c00'}">${num}</span> ${t[0]}</h2>
+ <p><span class="badge" style="background:${ok?'#0a9d58':'#ff8f00'}">${txt}</span></p>
+ <p>🟠 Pehla chart: <b>${c.first.toLocaleString('hi-IN')}</b><br>🟢 Final chart: <b>${c.final.toLocaleString('hi-IN')}</b><br>
+ 🚂 Origin se rawangi: <b>${c.origin.toLocaleString('hi-IN')}</b> · Class: ${t[5].join(', ')||'—'}</p>
+ <div class="chips">
+  <button class="copy" onclick="navigator.clipboard.writeText('${num}');this.textContent='Copy ho gaya ✓'">Train no: ${num} 📋</button>
+  <button class="copy" onclick="navigator.clipboard.writeText('${dateStr}');this.textContent='Copy ho gaya ✓'">Date: ${dateStr} 📋</button>
+  <button class="copy" onclick="navigator.clipboard.writeText('${fromCode||t[1]}');this.textContent='Copy ho gaya ✓'">Boarding: ${fromCode||t[1]} 📋</button></div>
+ <a class="btn green" target="_blank" rel="noopener" href="https://www.irctc.co.in/online-charts/">🟢 IRCTC par khali berth dekho</a><br>
+ <a class="btn blue" target="_blank" rel="noopener" href="https://www.irctc.co.in/nget/train-search">🎫 IRCTC par ticket book karo</a><br>
+ <div class="row"><button class="btn wa" onclick="shareWA('${num}')">WhatsApp par bhejo</button>
+ <button class="btn yellow" onclick="reminder('${num}',${c.first.getTime()})">🔔 Chart reminder</button>
+ <a class="btn blue" target="_blank" rel="noopener" href="https://enquiry.indianrail.gov.in/mntes/">📍 Live train</a></div>
+ <h3>Station list</h3><div class="tl">${stops.map(s=>`<div><b>${fmt(s[2]>=0?s[2]:s[1])}</b> ${stName(s[0])} <span class="muted">din ${s[3]}</span></div>`).join('')}</div>`;
+ $('modal').style.display='block';}
+$('close').onclick=()=>$('modal').style.display='none';
+$('modal').onclick=e=>{if(e.target.id==='modal')$('modal').style.display='none';};
+function shareWA(num){const t=D.trains[num];
+ const msg=`🚂 ${num} ${t[0]}\n${fromCode||t[1]} → ${toCode||t[2]}, tareekh ${$('date').value}\nKhali berth yahan dekho: https://www.irctc.co.in/online-charts/`;
+ window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');}
+function reminder(num,ts){const d=new Date(ts),f=x=>x.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
+ const ics=`BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nDTSTART:${f(d)}\nDTEND:${f(new Date(ts+30*60e3))}\nSUMMARY:Train ${num} ka chart banega — khali berth dekho\nDESCRIPTION:https://www.irctc.co.in/online-charts/\nEND:VEVENT\nEND:VCALENDAR`;
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));
+ a.download='chart-reminder-'+num+'.ics';a.click();}
+function tatkal(){const now=new Date();const next=new Date(now);
+ const slots=[[10,'AC Tatkal (2A/3A/CC)'],[11,'Sleeper Tatkal (SL)']];
+ let msg='';
+ for(const[h,name]of slots){const t=new Date(now);t.setHours(h,0,0,0);if(t<now)t.setDate(t.getDate()+1);
+  const diff=t-now;msg+=`${name}: ${t.toLocaleDateString('hi-IN')} ${h}:00 baje khulega — ${Math.floor(diff/3600e3)} ghante ${Math.floor(diff%3600e3/60e3)} minute bache.<br>`;}
+ $('tatkal').innerHTML=msg;}
+tatkal();setInterval(tatkal,60000);
+</script></body></html>
