@@ -465,7 +465,7 @@ function closePanels(){
 let D=null,fromCode=null,toCode=null,lastResults=[];
 const $=id=>document.getElementById(id);
 const fmt=m=>m<0?'—':String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
-const stName=i=>D.stations[i][1]+' ('+D.stations[i][0]+')';
+const stName=i=>D.stations[i]?D.stations[i][1]+' ('+D.stations[i][0]+')':'—';
 $('date').value=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'});
 let pendingSearch=false,schedReady=false;
 function setLoad(t){$('loadmsg').textContent=t;const h=$('heroLoad');if(h)h.textContent=t;}
@@ -483,6 +483,15 @@ function loadData(){
  }).then(parts=>{
   if(!parts)return;
   D.schedules=Object.assign({},...parts);schedReady=true;
+  // Data mein kuch trains ke stop [-1,-1,-1,1] placeholder hain — unhe hatao,
+  // warna un trains ka detail khulte hi crash hota tha.
+  for(const n in D.schedules)D.schedules[n]=D.schedules[n].filter(s=>D.stations[s[0]]);
+  // Station -> trains index, taaki route/break search tez chale
+  window._stTrains={};window._stIndex={};
+  D.stations.forEach((s,i)=>{if(!(s[0] in window._stIndex))window._stIndex[s[0]]=i;});
+  for(const n in D.schedules){const seen=new Set();
+   for(const s of D.schedules[n]){if(seen.has(s[0]))continue;seen.add(s[0]);
+    (window._stTrains[s[0]]=window._stTrains[s[0]]||[]).push(n);}}
   setLoad('✅ '+D.stations.length.toLocaleString()+' station, '+Object.keys(D.trains).length.toLocaleString()+' trains taiyaar hain.');
   if(pendingSearch){pendingSearch=false;search();}
  }).catch(()=>{
@@ -494,7 +503,7 @@ function loadData(){
 loadData();
 
 function suggest(input,list,set){
- input.addEventListener('input',()=>{set(null);const q=input.value.trim().toLowerCase();list.innerHTML='';
+ input.addEventListener('input',()=>{set(null);$('tnum').value='';const q=input.value.trim().toLowerCase();list.innerHTML='';
   if(!D||q.length<2)return;
   D.stations.filter(s=>s[0].toLowerCase()===q||s[1].toLowerCase().includes(q)).slice(0,8).forEach(s=>{
    const div=document.createElement('div');div.textContent=s[1]+' ('+s[0]+')';
@@ -504,13 +513,13 @@ suggest($('from'),$('fromList'),c=>fromCode=c);suggest($('to'),$('toList'),c=>to
 function codeOf(v){const m=v.match(/\(([A-Z0-9-]+)\)\s*$/);if(m)return m[1];
  const s=D.stations.find(s=>s[0].toLowerCase()===v.trim().toLowerCase()||s[1].toLowerCase()===v.trim().toLowerCase());return s?s[0]:null;}
 
-const popular=[['Karnal','Delhi','KUN','DLI'],['Karnal','New Delhi','KUN','NDLS'],['Delhi','Mumbai','DLI','MMCT'],['Delhi','Patna','DLI','PNBE'],['Lucknow','Delhi','LKO','DLI'],['Jaipur','Delhi','JP','DLI']];
+const popular=[['Karnal','Delhi','KUN','DLI'],['Karnal','New Delhi','KUN','NDLS'],['Delhi','Mumbai','NDLS','BCT'],['Delhi','Patna','DLI','PNBE'],['Lucknow','Delhi','LKO','DLI'],['Jaipur','Delhi','JP','DLI']];
 function init(){
  popular.forEach(p=>{const b=document.createElement('button');b.className='chip';b.textContent=p[0]+' → '+p[1];
   b.onclick=()=>setRoute(p[2],p[3]);$('popular').appendChild(b);});
  renderSaved();
 }
-function setRoute(f,t){fromCode=f;toCode=t;
+function setRoute(f,t){fromCode=f;toCode=t;$('tnum').value='';
  const fn=D.stations.find(s=>s[0]===f),tn=D.stations.find(s=>s[0]===t);
  $('from').value=fn?fn[1]+' ('+f+')':f;$('to').value=tn?tn[1]+' ('+t+')':t;search();}
 function renderSaved(){const s=JSON.parse(localStorage.getItem('cv-saved')||'[]'),r=JSON.parse(localStorage.getItem('cv-recent')||'[]');
@@ -536,9 +545,11 @@ function statusText(c){const now=new Date();
  return['Chart '+(h<1?Math.round(h*60)+' minute':h.toFixed(1)+' ghante')+' mein banega ('+c.first.toLocaleString('hi-IN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+')',false];}
 
 function findTrains(f,t){
- const fi=D.stations.findIndex(s=>s[0]===f),ti=D.stations.findIndex(s=>s[0]===t),out=[];
- if(fi<0||ti<0)return out;
- for(const num in D.schedules){const stops=D.schedules[num];
+ const fi=window._stIndex?window._stIndex[f]:D.stations.findIndex(s=>s[0]===f);
+ const ti=window._stIndex?window._stIndex[t]:D.stations.findIndex(s=>s[0]===t),out=[];
+ if(fi===undefined||ti===undefined||fi<0||ti<0)return out;
+ const cand=(window._stTrains&&window._stTrains[fi])||Object.keys(D.schedules);
+ for(const num of cand){const stops=D.schedules[num];if(!stops)continue;
   const a=stops.findIndex(s=>s[0]===fi),b=stops.findIndex(s=>s[0]===ti);
   if(a>=0&&b>a){const dep=stops[a][2]>=0?stops[a][2]:stops[a][1],arr=stops[b][1]>=0?stops[b][1]:stops[b][2];
    const dur=(stops[b][3]-stops[a][3])*1440+arr-dep;
@@ -601,9 +612,11 @@ function renderBreak(){
  // (1) pehle wale bade station se chadhna, (2) aage ke station tak ticket,
  // (3) beech mein train badal kar (break journey). Availability fake nahi
  // dikhayi jati; har sujhav ka chart alag se check karna hoga.
- const fi=D.stations.findIndex(s=>s[0]===fromCode),ti=D.stations.findIndex(s=>s[0]===toCode);
+ const fi=window._stIndex?window._stIndex[fromCode]:D.stations.findIndex(s=>s[0]===fromCode);
+ const ti=window._stIndex?window._stIndex[toCode]:D.stations.findIndex(s=>s[0]===toCode);
  const before={},after={},opts=[];
- for(const num in D.schedules){const stops=D.schedules[num];
+ const cand=(window._stTrains&&window._stTrains[fi])||Object.keys(D.schedules);
+ for(const num of cand){const stops=D.schedules[num];if(!stops)continue;
   const a=stops.findIndex(s=>s[0]===fi),b=stops.findIndex(s=>s[0]===ti);
   if(a>0&&b>a){ // train fromCode se hokar toCode jati hai; from se pehle ke station
    for(let i=Math.max(0,a-15);i<a;i++){
@@ -623,7 +636,7 @@ function renderBreak(){
     if(second){opts.push({n1:num,mid:D.stations[mid],arr1,n2:second.num,dep2:second.dep});break;}}}}
  // Bade station pehle: jo station zyada trains mein aata hai wo bada hai
  if(!window._stFreq){window._stFreq={};for(const n in D.schedules)for(const st of D.schedules[n])window._stFreq[st[0]]=(window._stFreq[st[0]]||0)+1;}
- const freq=x=>{const i=D.stations.findIndex(s=>s[0]===x.code);return window._stFreq[i]||0;};
+ const freq=x=>{const i=window._stIndex?window._stIndex[x.code]:D.stations.findIndex(s=>s[0]===x.code);return window._stFreq[i]||0;};
  const bList=Object.values(before).filter(x=>x.dep>=0).sort((x,y)=>freq(y)-freq(x)).slice(0,3);
  const aList=Object.values(after).sort((x,y)=>freq(y)-freq(x)).slice(0,3);
  if(!bList.length&&!aList.length&&!opts.length){$('break').innerHTML='';return;}
@@ -952,7 +965,8 @@ $('seatTrainNum').addEventListener('keydown',e=>{if(e.key==='Enter')showTrainCoa
 $('seatTrainNum').addEventListener('input',e=>{
  const num=normTrainNum(e.target.value);
  if(num&&D&&D.trains[num]&&num!==seatTrain)showTrainCoaches(num);   // 5 ank pure hote hi coach khul jayein
- else if(!num)seatTrain=null;
+ else if(!num||!(D&&D.trains[num])){seatTrain=null;
+  if(e.target.value.replace(/\D/g,'').length<5)$('traincoaches').innerHTML='';}
 });
 
 
@@ -999,7 +1013,8 @@ setInterval(()=>{document.querySelectorAll('[data-countdown]').forEach(el=>{
 let alarmState=null;
 function alarmExample(){$('alarmTrain').value='12951';$('alarmWL').value='WL 23';$('alarmClass').value='3A';
  const d=new Date();d.setDate(d.getDate()+1);
- $('alarmDate').value=d.toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'});runAlarm();}
+ $('alarmDate').value=d.toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'});
+ if(window.alarmStepsUpd)alarmStepsUpd();runAlarm();}
 function openAlarmForTrain(num){
  $('modal').style.display='none';
  $('alarmTrain').value=num;$('alarmDate').value=$('date').value;
@@ -1052,8 +1067,8 @@ async function alarmNotify(){
  if(perm!=='granted'){alert('Notification ki ijazat nahi mili — calendar alarm lagao, wo sabse pakka hai.');return;}
  const wait=alarmState.first-Date.now();
  if(wait<=0){new Notification('🚂 Chart ban gaya hoga!',{body:'Train '+alarmState.num+' ki khali berth abhi IRCTC par dekho.'});return;}
- if(wait>6*3600e3){alert('Notification ijazat mil gayi, lekin chart 6 ghante se zyada door hai — page band hone par notification nahi aayegi. Calendar alarm zaroor lagao.');}
- setTimeout(()=>new Notification('🚂 Chart ban gaya hoga!',{body:'Train '+alarmState.num+' ('+alarmState.wl+') ki khali berth abhi IRCTC par dekho.'}),Math.min(wait,6*3600e3));
+ if(wait>6*3600e3){alert('Notification ijazat mil gayi, lekin chart 6 ghante se zyada door hai — page band hone par notification nahi aayegi. Calendar alarm zaroor lagao.');return;}
+ setTimeout(()=>new Notification('🚂 Chart ban gaya hoga!',{body:'Train '+alarmState.num+' ('+alarmState.wl+') ki khali berth abhi IRCTC par dekho.'}),wait);
  alert('🔔 Notification set ho gaya. Ye page khula rakho — page band karne par calendar alarm hi kaam aayega.');}
 function saveAlarm(){
  if(!alarmState)return;
@@ -1070,7 +1085,7 @@ function renderAlarms(){
 function loadAlarm(i){
  const x=JSON.parse(localStorage.getItem('cv-alarms')||'[]')[i];if(!x)return;
  $('alarmTrain').value=x.num;$('alarmDate').value=x.dateStr;$('alarmWL').value=x.wl;$('alarmClass').value=x.cls;
- runAlarm();}
+ if(window.alarmStepsUpd)alarmStepsUpd();runAlarm();}
 function deleteAlarm(i){
  let s=JSON.parse(localStorage.getItem('cv-alarms')||'[]');s.splice(i,1);
  localStorage.setItem('cv-alarms',JSON.stringify(s));renderAlarms();}
@@ -1121,6 +1136,7 @@ document.getElementById('heroSearch').addEventListener('submit',function(e){
   if(/^\d{1,5}$/.test(q)){var t=document.getElementById('tnum');t.value=q;
     if(window.search)search();else document.getElementById('search').click();}
   else if(q){var f=document.getElementById('from');f.value=q;
+    document.getElementById('tnum').value='';
     f.dispatchEvent(new Event('input',{bubbles:true}));f.focus();}
 });
 /* Tatkal countdown hero mein bhi (tatkalmini se sync) */
@@ -1135,7 +1151,7 @@ setInterval(function(){var a=document.getElementById('tatkalmini'),b=document.ge
     var alarms=JSON.parse(localStorage.getItem('cv-alarms')||'[]');
     if(alarms.length)bits.push('🔔 Aapka chart alarm laga hai — <a href="#chartalarm"><b>countdown dekho</b></a>');
     var route=(saved[0]||recent[0]);
-    if(route){var label=typeof route==='string'?route:(route.from&&route.to?route.from+' → '+route.to:'');
+    if(route){var label=Array.isArray(route)?route[0]+' → '+route[1]:(typeof route==='string'?route:(route.from&&route.to?route.from+' → '+route.to:''));
       if(label)bits.push('🚂 Pichhla route <b>'+label+'</b> — <a href="#trainsearch"><b>phir se trains dekho</b></a>');}
     if(bits.length){box.innerHTML='<b>✨ Aapke liye</b><br>'+bits.join('<br>');box.classList.add('show');}
   }catch(e){}
@@ -1151,6 +1167,7 @@ setInterval(function(){var a=document.getElementById('tatkalmini'),b=document.ge
     var next=done.indexOf(false);
     document.getElementById('alarmStepLabel').textContent=labels[next===-1?4:next];
   }
+  window.alarmStepsUpd=upd;
   fields.forEach(function(id){var el=document.getElementById(id);
     if(el){el.addEventListener('input',upd);el.addEventListener('change',upd);}});
   upd();
