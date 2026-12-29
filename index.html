@@ -1,102 +1,155 @@
 <!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Chart Vacancy Finder — Chart banne ke baad khali berth dekho</title>
-<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b5cad"><link rel="icon" href="icon.svg">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#F5F4F1"><link rel="icon" href="icon.svg">
 <meta name="description" content="Train chart kab banega jaano, ek tap mein IRCTC par khali berth dekho aur ticket book karo.">
 <style>
-*{box-sizing:border-box}html,body{overflow-x:clip;max-width:100%}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#eef4ff;color:#14213d}
-header{background:linear-gradient(135deg,#0b5cad,#00a6a6);color:#fff;padding:22px 16px 18px;text-align:center}
-header h1{margin:0;font-size:30px}header p{margin:6px 0 0;opacity:.95}
-.wrap{max-width:920px;width:100%;margin:0 auto;padding:14px}
-.steps{display:flex;gap:8px;margin:12px 0}.step{flex:1;min-width:0;overflow-wrap:break-word;background:#fff;border-radius:14px;padding:10px;text-align:center;font-weight:600;font-size:14px;box-shadow:0 2px 8px #0001}
-.step b{display:block;font-size:20px}
-.card{background:#fff;border-radius:18px;padding:16px;box-shadow:0 4px 18px #0002;margin:12px 0;max-width:100%;overflow:hidden}
-label{font-size:13px;font-weight:700;color:#0b5cad}
-input,select{display:block;width:100%;max-width:100%;min-width:0;padding:13px;border:2px solid #c9dcff;border-radius:12px;font-size:16px;margin:4px 0 10px;background:#fff}
-input[type=date]{-webkit-appearance:none;appearance:none;min-height:52px;text-align:left}input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}.grid>*{min-width:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:560px){.grid{grid-template-columns:1fr}}
-.btn{display:block;width:100%;padding:15px;border:0;border-radius:14px;font-size:18px;font-weight:800;cursor:pointer;text-align:center;text-decoration:none}
-.yellow{background:#ffc400;color:#231900}.green{background:#0a9d58;color:#fff}.blue{background:#0b5cad;color:#fff}.wa{background:#25d366;color:#063}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.chip{border:0;background:#e3efff;color:#0b3d73;padding:9px 13px;border-radius:999px;font-weight:700;cursor:pointer}
-.chip.on{background:#0b5cad;color:#fff}
-.sugg{position:relative;min-width:0}.list{position:absolute;z-index:5;left:0;right:0;background:#fff;border:1px solid #c9dcff;border-radius:12px;overflow:hidden;box-shadow:0 8px 24px #0003}
-.list div{padding:11px 13px;cursor:pointer}.list div:hover{background:#eef4ff}
-.train{background:#fff;border-radius:16px;padding:14px;margin:10px 0;box-shadow:0 3px 12px #0001;cursor:pointer;border-left:8px solid #ff8f00}
-.train.ready{border-left-color:#0a9d58}.train.next{outline:3px solid #ffc400}
-.tnum{font-size:20px;font-weight:900}.ready .tnum{color:#087f45}.train:not(.ready) .tnum{color:#d96c00}
-.badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:800;color:#fff;background:#ff8f00}
-.ready .badge{background:#0a9d58}.times{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:17px;gap:6px}.times>*{min-width:0}
-.times small{display:block;color:#5a6b8c;font-size:12px}.dur{color:#7b2d8b;font-weight:800;font-size:14px;text-align:center}
-.stats{display:flex;gap:8px;flex-wrap:wrap}.stat{flex:1;min-width:100px;background:#fff3d6;border-radius:14px;padding:10px;text-align:center;font-weight:700}
-.modal{position:fixed;inset:0;background:#0008;display:none;z-index:20;overflow:auto}.sheet{background:#fff;max-width:760px;width:calc(100% - 24px);margin:24px auto;border-radius:20px;padding:18px}
-.close{float:right;border:0;background:#ffe1e1;border-radius:50%;width:38px;height:38px;font-size:18px;cursor:pointer}
-.tl{border-left:3px solid #c9dcff;margin:12px 0 12px 8px;padding-left:16px}.tl div{margin:8px 0}
-.copy{background:#eef4ff;border:1px dashed #0b5cad;border-radius:10px;padding:9px 12px;font-weight:700;cursor:pointer}
+:root{--bg:#F5F4F1;--ink:#191c22;--mut:#7a7f8a;--line:#eceae5;--org1:#FF7A1A;--org2:#FFA53A;--dark:#14171C;--grn:#0a9d58}
+*{box-sizing:border-box}html,body{overflow-x:clip;max-width:100%}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:86px}
+header{padding:20px 16px 4px;max-width:920px;margin:0 auto}
+header h1{margin:0;font-size:26px;letter-spacing:-.4px}header p{margin:4px 0 0;color:var(--mut);font-size:14px}
+.wrap{max-width:920px;width:100%;margin:0 auto;padding:12px 16px}
+/* ===== Bento home grid (sorted look) ===== */
+.bento{display:grid;grid-template-columns:1.15fr 1fr;gap:11px;margin:10px 0 4px}
+.tile{border-radius:22px;padding:16px;position:relative;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;min-height:118px;box-shadow:0 1px 3px #0000000d;cursor:pointer;border:0;text-align:left;font:inherit;width:100%}
+.tile .ic{width:34px;height:34px;border-radius:50%;background:#f0eee9;display:flex;align-items:center;justify-content:center;font-size:17px}
+.tile .arr{position:absolute;top:14px;right:14px;width:26px;height:26px;border-radius:50%;background:#f0eee9;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}
+.tile .tt{margin-top:auto;font-size:18px;font-weight:700;letter-spacing:-.2px;line-height:1.2}
+.tile .ts{font-size:12px;color:var(--mut);margin-top:3px;line-height:1.35}
+.tile.hero-tile{grid-row:span 2;background:linear-gradient(150deg,var(--org1),var(--org2));color:#fff;min-height:247px}
+.tile.hero-tile .ic,.tile.hero-tile .arr{background:#ffffff38;color:#fff}
+.tile.hero-tile .tt{font-size:23px}.tile.hero-tile .ts{color:#fff;opacity:.92;font-size:13px}
+.tile.dark{background:var(--dark);color:#fff}.tile.dark .ic,.tile.dark .arr{background:#ffffff1f;color:#fff}
+.tile.dark .ts{color:#b9bec9}
+.tile.white{background:#fff}
+.livepill{display:inline-flex;align-items:center;gap:5px;background:#ffffff1f;color:#7ee2a8;border-radius:999px;padding:3px 9px;font-size:11px;font-weight:800;position:absolute;top:14px;right:14px}
+.livepill i{width:7px;height:7px;border-radius:50%;background:#2ecc71;display:inline-block}
+@media(max-width:420px){.tile .tt{font-size:16px}.tile.hero-tile .tt{font-size:20px}.tile{padding:14px;min-height:108px}.tile.hero-tile{min-height:227px}}
+/* ===== Cards / sections ===== */
+.card{background:#fff;border-radius:22px;padding:18px;box-shadow:0 1px 3px #0000000d;margin:11px 0;max-width:100%;overflow:hidden;scroll-margin-top:14px}
+.card.hero{background:linear-gradient(160deg,var(--org1),var(--org2));color:#fff}
+.card.hero .muted{color:#fff;opacity:.94}.card.hero label{color:#fff}
+.card.hero input,.card.hero select{border:0}
+.card.darkcard{background:var(--dark);color:#fff}.card.darkcard .muted{color:#b9bec9}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:11px}.duo>.card{margin:11px 0}
+@media(max-width:720px){.duo{grid-template-columns:1fr}.duo>.card{margin:0}.duo{margin:11px 0}}
+h2{margin:4px 0 10px;font-size:20px;letter-spacing:-.2px}.muted{color:var(--mut);font-size:14px}
+label{font-size:13px;font-weight:700;color:#555b66}
+input,select{display:block;width:100%;max-width:100%;min-width:0;padding:13px;border:1.5px solid var(--line);border-radius:14px;font-size:16px;margin:4px 0 10px;background:#fff;color:var(--ink)}
+input[type=date]{-webkit-appearance:none;appearance:none;min-height:52px;text-align:left}input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid>*{min-width:0}@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.btn{display:block;width:100%;padding:15px;border:0;border-radius:16px;font-size:17px;font-weight:800;cursor:pointer;text-align:center;text-decoration:none;min-height:52px}
+.yellow{background:linear-gradient(135deg,var(--org1),var(--org2));color:#fff}
+.card.hero .yellow{background:var(--dark);color:#fff}
+.green{background:var(--grn);color:#fff}.blue{background:#eef0f3;color:var(--ink)}.wa{background:#25d366;color:#063}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row .btn{flex:1;min-width:130px;font-size:15px;padding:13px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.chip{border:0;background:#f0eee9;color:var(--ink);padding:10px 14px;border-radius:999px;font-weight:700;cursor:pointer;min-height:40px}
+.chip.on{background:var(--dark);color:#fff}
+.card.hero .chip{background:#ffffff38;color:#fff}
+.sugg{position:relative;min-width:0}.list{position:absolute;z-index:5;left:0;right:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 8px 24px #0003;color:var(--ink)}
+.list div{padding:12px 13px;cursor:pointer}.list div:hover{background:#f7f5f1}
+.tag{display:inline-block;background:#ffffff38;color:#fff;border-radius:999px;padding:4px 11px;font-size:11px;font-weight:900;letter-spacing:.5px}
+.ttecard .tag{background:#e5f6ec;color:#067a43}
+/* ===== Aur services (circular buttons) ===== */
+.services{background:#fff;border-radius:22px;padding:18px 14px 8px;box-shadow:0 1px 3px #0000000d;margin:11px 0;scroll-margin-top:14px}
+.services h2{margin:0 4px 4px}
+.svcgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px 4px}
+.svc{display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 2px;border:0;background:none;cursor:pointer;text-decoration:none;color:var(--ink);font:inherit;min-height:84px}
+.svc .cir{width:48px;height:48px;border-radius:50%;background:#f0eee9;display:flex;align-items:center;justify-content:center;font-size:21px}
+.svc span{font-size:12px;font-weight:600;text-align:center;line-height:1.2}
+.svc:active .cir{background:#ffe3cc}
+/* ===== Floating pill nav ===== */
+.pillnav{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:30;background:#14171cf2;border-radius:999px;display:flex;gap:2px;padding:6px;box-shadow:0 10px 30px #0005;max-width:calc(100% - 20px)}
+.pillnav a{color:#cfd3dc;text-decoration:none;font-size:13px;font-weight:700;padding:10px 13px;border-radius:999px;white-space:nowrap}
+.pillnav a.on{background:#fff;color:var(--dark)}
+@media(max-width:420px){.pillnav a{padding:10px 10px;font-size:12px}}
+/* ===== Results / trains ===== */
+.train{background:#fff;border-radius:20px;padding:16px;margin:11px 0;box-shadow:0 1px 3px #0000000d;cursor:pointer;position:relative}
+.train.next{outline:2.5px solid var(--org1)}
+.tnum{font-size:20px;font-weight:900}.ready .tnum{color:#087f45}.train:not(.ready) .tnum{color:#e06a00}
+.badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12.5px;font-weight:800;color:#fff;background:var(--org1)}
+.ready .badge{background:var(--grn)}
+.times{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:17px;gap:6px}.times>*{min-width:0}
+.times small{display:block;color:var(--mut);font-size:12px}.dur{color:var(--mut);font-weight:800;font-size:14px;text-align:center}
+.stats{display:flex;gap:11px;flex-wrap:wrap;margin-top:11px}.stat{flex:1;min-width:100px;background:#fff;border-radius:18px;padding:12px;text-align:center;font-weight:700;box-shadow:0 1px 3px #0000000d}
+.modal{position:fixed;inset:0;background:#0008;display:none;z-index:40;overflow:auto}.sheet{background:#fff;max-width:760px;width:calc(100% - 24px);margin:24px auto;border-radius:22px;padding:18px}
+.close{float:right;border:0;background:#f0eee9;border-radius:50%;width:38px;height:38px;font-size:18px;cursor:pointer}
+.tl{border-left:3px solid var(--line);margin:12px 0 12px 8px;padding-left:16px}.tl div{margin:8px 0}
+.copy{background:#f7f5f1;border:1px dashed #cfc9bd;border-radius:12px;padding:10px 12px;font-weight:700;cursor:pointer;min-height:42px}
 .coach{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.berth{border-radius:10px;padding:9px;text-align:center;color:#fff;font-weight:800;font-size:13px}
-.lb{background:#0a9d58}.mb{background:#0b5cad}.ub{background:#7b2d8b}.slb{background:#e91e63}.sub{background:#ff8f00}
-.note{background:#fff8e1;border:1px solid #ffc400;border-radius:14px;padding:12px;font-size:14px}
-h2{margin:4px 0 10px}.muted{color:#5a6b8c;font-size:14px}.row{display:flex;gap:8px;flex-wrap:wrap}.row .btn{flex:1;min-width:130px;font-size:16px;padding:13px}
+.lb{background:var(--grn)}.mb{background:#3b82c4}.ub{background:#7b2d8b}.slb{background:#e91e63}.sub{background:var(--org1)}
+.note{background:#fff;border-radius:20px;padding:14px;font-size:14px;box-shadow:0 1px 3px #0000000d;margin:11px 0}
 .strip{display:flex;gap:5px;overflow-x:auto;padding:6px 2px;-webkit-overflow-scrolling:touch}
-.strip div{flex:0 0 auto;border-radius:10px;padding:8px 10px;color:#fff;font-weight:800;font-size:13px;text-align:center}
-.eng{background:#37474f}.gen{background:#78909c}.slc{background:#0a9d58}.acc{background:#0b5cad}.pc{background:#e91e63}.grd{background:#5d4037}
-.seatres{background:#eef6ff;border:2px solid #0b5cad;border-radius:14px;padding:13px;margin-top:10px}
-.berth.me{outline:4px solid #ffc400;transform:scale(1.06)}
+.strip div{flex:0 0 auto;border-radius:12px;padding:8px 10px;color:#fff;font-weight:800;font-size:13px;text-align:center}
+.eng{background:#37474f}.gen{background:#9aa3ad}.slc{background:var(--grn)}.acc{background:#3b82c4}.pc{background:#e91e63}.grd{background:#5d4037}
+.strip div.on{outline:3.5px solid var(--org1);transform:scale(1.06)}
 .seatgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.seatgrid>*{min-width:0}
 .seatgrid input{font-size:22px;font-weight:800;text-align:center;padding:16px 8px;letter-spacing:1px}
-.bigres{background:#eef6ff;border:3px solid #0b5cad;border-radius:16px;padding:16px;margin-top:12px}
-.bigres.err{background:#fff4e5;border-color:#ff8f00}
-.bigres .who{font-size:15px;font-weight:700;color:#0b5cad}
+.bigres{background:#f7f5f1;border-radius:18px;padding:16px;margin-top:12px;color:var(--ink)}
+.bigres.err{background:#fff3e6}
+.bigres .who{font-size:15px;font-weight:700;color:#555b66}
 .bigres .berthname{font-size:30px;font-weight:900;line-height:1.15;margin:4px 0}
 .bigres .where{font-size:16px;margin:8px 0}
+.card.hero .bigres{background:#fff}
 .stacks{display:grid;grid-template-columns:1fr 40px 1fr;gap:8px;margin:12px 0 4px;align-items:stretch}
 .stack{display:flex;flex-direction:column;gap:6px}
-.stack .cap{font-size:12px;font-weight:800;color:#5a6b8c;text-align:center}
-.berth2{border-radius:10px;padding:11px 6px;text-align:center;font-weight:800;font-size:15px;border:2px solid transparent}
+.stack .cap{font-size:12px;font-weight:800;color:var(--mut);text-align:center}
+.berth2{border-radius:12px;padding:11px 6px;text-align:center;font-weight:800;font-size:15px;border:2px solid transparent}
 .berth2 small{display:block;font-size:11px;font-weight:700;opacity:.85}
 .b-lb{background:#d9f2e3;color:#065f36}.b-mb{background:#dbeafe;color:#0b3d73}.b-ub{background:#f3e8ff;color:#581c87}
 .b-slb{background:#ffe4ec;color:#9d174d}.b-sub{background:#ffedd5;color:#9a3412}
 .b-win{background:#d9f2e3;color:#065f36}.b-mid{background:#dbeafe;color:#0b3d73}.b-ais{background:#ffedd5;color:#9a3412}
 .berth2.me{background:#ffc400;color:#231900;border-color:#231900;box-shadow:0 0 0 3px #ffc40066}
-.aislecol{border:2px dashed #b6c8e8;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#5a6b8c;font-weight:800;font-size:12px;writing-mode:vertical-rl;letter-spacing:2px;padding:6px 0}
+.aislecol{border:2px dashed #ddd8cc;border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--mut);font-weight:800;font-size:12px;writing-mode:vertical-rl;letter-spacing:2px;padding:6px 0}
 .chairrow{display:flex;gap:6px;align-items:stretch;margin:12px 0 4px}
 .chairrow .berth2{flex:1;min-width:0;font-size:14px;padding:10px 2px}
-.chairrow .gap{flex:0 0 34px;border:2px dashed #b6c8e8;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#5a6b8c;font-weight:800;font-size:11px;writing-mode:vertical-rl}
+.chairrow .gap{flex:0 0 34px;border:2px dashed #ddd8cc;border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--mut);font-weight:800;font-size:11px;writing-mode:vertical-rl}
 .baybar{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:8px 0}
-.bayseg{flex:1 1 30px;min-width:30px;text-align:center;background:#e3efff;color:#0b3d73;border-radius:8px;padding:7px 2px;font-weight:800;font-size:13px}
+.bayseg{flex:1 1 30px;min-width:30px;text-align:center;background:#f0eee9;color:var(--ink);border-radius:8px;padding:7px 2px;font-weight:800;font-size:13px}
 .bayseg.me{background:#ffc400;color:#231900;outline:2px solid #231900}
 .door{font-size:18px;flex:0 0 auto}
 .legend{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
 .legend span{border-radius:999px;padding:5px 11px;font-size:13px;font-weight:800}
-.strip div.on{outline:4px solid #ffc400;transform:scale(1.07)}
 .trainrow{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end}.trainrow>*{min-width:0}
 .trainrow input{font-size:22px;font-weight:800;text-align:center;padding:16px 8px;letter-spacing:2px;margin-bottom:0}
 .trainrow .btn{width:auto;padding:16px 18px;font-size:16px;white-space:nowrap}
-.traininfo{background:#fff8e1;border:2px solid #ffc400;border-radius:14px;padding:13px;margin:12px 0}
+.traininfo{background:#fff8f1;border-radius:18px;padding:14px;margin:12px 0}
 .traininfo .tname{font-size:18px;font-weight:900}
 .coachgroup{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:9px 0}
-.coachgroup .clabel{font-weight:900;color:#0b3d73;min-width:86px}
-.coachgroup .chip{font-size:16px;padding:11px 16px;background:#fff;border:2px solid #0b5cad}
+.coachgroup .clabel{font-weight:900;min-width:86px}
+.coachgroup .chip{font-size:16px;padding:11px 16px;background:#fff;border:1.5px solid var(--line)}
 .coachgroup .chip.on{background:#ffc400;color:#231900;border-color:#231900}
-.stepno{display:inline-block;background:#0b5cad;color:#fff;border-radius:50%;width:24px;height:24px;line-height:24px;text-align:center;font-weight:900;font-size:14px;margin-right:6px}
+.stepno{display:inline-block;background:var(--dark);color:#fff;border-radius:50%;width:24px;height:24px;line-height:24px;text-align:center;font-weight:900;font-size:14px;margin-right:6px}
 @media(max-width:420px){.trainrow{grid-template-columns:1fr}.trainrow .btn{width:100%}.coachgroup .clabel{min-width:100%}}
-.hero{border:3px solid #ffc400;background:linear-gradient(180deg,#fffdf4,#fff)}
-.hero h2{font-size:24px}.tag{display:inline-block;background:#e91e63;color:#fff;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:900;letter-spacing:.4px}
+.hero h2{font-size:23px}
 .alarmgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.alarmgrid>*{min-width:0}
 .alarmgrid input,.alarmgrid select{font-size:18px;font-weight:700;text-align:center}
-.meter{height:26px;background:#e3efff;border-radius:999px;overflow:hidden;margin:8px 0}
-.meter div{height:100%;border-radius:999px;background:linear-gradient(90deg,#ff8f00,#ffc400,#0a9d58);transition:width .6s}
+.meter{height:24px;background:#f0eee9;border-radius:999px;overflow:hidden;margin:8px 0}
+.meter div{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--org1),#ffc400,var(--grn));transition:width .6s}
 .bigchance{font-size:44px;font-weight:900;line-height:1}
-.countdown{font-size:20px;font-weight:900;color:#d96c00}
-.suggcard{background:#f4f9ff;border:2px solid #c9dcff;border-radius:14px;padding:13px;margin:10px 0}
+.countdown{font-size:19px;font-weight:900;color:#e06a00}
+.suggcard{background:#f7f5f1;border-radius:18px;padding:14px;margin:10px 0}
 .suggcard h3{margin:2px 0 6px;font-size:17px}
-.script{background:#fff8e1;border:2px dashed #ffc400;border-radius:14px;padding:13px;font-size:16px;line-height:1.55}
-.ttecard{border:3px solid #0a9d58}
-.alarmitem{display:flex;gap:8px;align-items:center;background:#eef6ff;border-radius:12px;padding:10px 12px;margin:8px 0;font-weight:700}
-.alarmitem button{margin-left:auto;border:0;background:#ffe1e1;border-radius:999px;padding:7px 12px;font-weight:800;cursor:pointer}
+.script{background:#fff8f1;border:1.5px dashed var(--org2);border-radius:16px;padding:13px;font-size:16px;line-height:1.55}
+.alarmitem{display:flex;gap:8px;align-items:center;background:#fff;border-radius:14px;padding:10px 12px;margin:8px 0;font-weight:700;color:var(--ink)}
+.alarmitem button{margin-left:auto;border:0;background:#f0eee9;border-radius:999px;padding:8px 12px;font-weight:800;cursor:pointer;min-height:38px}
 @media(max-width:420px){.alarmgrid{grid-template-columns:1fr 1fr}.bigchance{font-size:36px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style></head><body>
 <header><h1>🚂 Chart Vacancy Finder</h1><p>Chart banne ke baad khali berth dekho, ek tap mein IRCTC par book karo</p></header>
 <div class="wrap">
-<div class="steps"><div class="step"><b>1️⃣</b>Route chuno</div><div class="step"><b>2️⃣</b>Chart dekho</div><div class="step"><b>3️⃣</b>Berth book karo</div></div>
+<div class="bento">
+<a class="tile hero-tile" href="#chartalarm"><span class="ic">🔔</span><span class="arr">↗</span>
+<span class="tt">Chart Alarm +<br>Berth Chance</span><span class="ts">WL number daalo — chart kab banega aur berth ka chance, ek tap mein</span></a>
+<a class="tile white" href="#trainsearch"><span class="ic">🚂</span><span class="arr">↗</span>
+<span class="tt">Train dhundho</span><span class="ts">Route chuno, chart dekho</span></a>
+<a class="tile dark" href="#tatkalcard"><span class="ic">⏰</span><span class="livepill"><i></i>Live</span>
+<span class="tt">Tatkal timer</span><span class="ts" id="tatkalmini">AC 10 baje · Sleeper 11 baje</span></a>
+<a class="tile white" href="#seatfinder"><span class="ic">🪑</span><span class="arr">↗</span>
+<span class="tt">Coach aur seat</span><span class="ts">Train number se coach kholo</span></a>
+<a class="tile white" href="#tteguide"><span class="ic">🎫</span><span class="arr">↗</span>
+<span class="tt">TTE berth card</span><span class="ts">Train mein berth maangne ka tareeka</span></a>
+</div>
 
 <div class="card hero" id="chartalarm"><span class="tag">⭐ SABSE KHAS FEATURE</span>
 <h2>🔔 Chart Alarm + Berth Chance</h2>
@@ -117,7 +170,7 @@ h2{margin:4px 0 10px}.muted{color:#5a6b8c;font-size:14px}.row{display:flex;gap:8
 <div id="savedAlarms"></div>
 <p class="muted">Chance sirf anumaan hai — asal berth chart banne par hi pakki hoti hai. Alarm ke liye calendar reminder sabse pakka hai; phone notification tabhi aayegi jab ye page khula ho.</p></div>
 
-<div class="card"><h2>Train dhundho</h2>
+<div class="card" id="trainsearch"><h2>🚂 Train dhundho</h2>
 <div class="grid">
 <div class="sugg"><label>Kahan se (From)</label><input id="from" placeholder="Station ka naam ya code" autocomplete="off"><div class="list" id="fromList"></div></div>
 <div class="sugg"><label>Kahan tak (To)</label><input id="to" placeholder="Station ka naam ya code" autocomplete="off"><div class="list" id="toList"></div></div>
@@ -133,14 +186,14 @@ h2{margin:4px 0 10px}.muted{color:#5a6b8c;font-size:14px}.row{display:flex;gap:8
 <div class="chips" id="saved"></div>
 <p class="muted" id="loadmsg">Train data load ho raha hai…</p></div>
 
-<div class="card"><h2>⏰ Tatkal timer</h2><p id="tatkal" style="font-size:17px;font-weight:700"></p>
+<div class="card darkcard" id="tatkalcard"><h2>⏰ Tatkal timer</h2><p id="tatkal" style="font-size:17px;font-weight:700"></p>
 <div class="row"><a class="btn blue" target="_blank" rel="noopener" href="https://www.indianrail.gov.in/enquiry/PNR/PnrEnquiry.html?locale=en">🎫 PNR status</a>
 <a class="btn blue" target="_blank" rel="noopener" href="https://enquiry.indianrail.gov.in/mntes/">📍 Live train (NTES)</a></div></div>
 
 <div id="results"></div>
 <div id="break"></div>
 
-<div class="card" id="seatfinder"><h2>🧭 Coach aur seat kahan hai?</h2>
+<div class="duo"><div class="card" id="seatfinder"><h2>🧭 Coach aur seat kahan hai?</h2>
 <p class="muted"><b>Train number daalo</b> — us train ke coach dikh jayenge. Coach chuno, seat number daalo, ek nazar mein pata chalega berth kaunsi hai aur coach ke andar kahan padegi.</p>
 <p style="margin:10px 0 2px"><span class="stepno">1</span><b>Train number daalo</b></p>
 <div class="trainrow">
@@ -179,7 +232,7 @@ h2{margin:4px 0 10px}.muted{color:#5a6b8c;font-size:14px}.row{display:flex;gap:8
 <p><b>RAC</b> matlab baithne ki jagah pakki, sone ki berth chart/TTE se mil sakti hai. <b>WL</b> ticket chart ke baad confirm na ho to IRCTC e-ticket apne aap cancel/refund ho jata hai aur us par yatra nahi kar sakte — counter ticket ho to TTE se puchh kar hi chadho. <b>Current booking</b> chart banne ke baad IRCTC, station counter ya TTE se hoti hai, train nikalne tak.</p>
 <p class="muted">Ye aam jaankari hai; asal niyam aur kiraya railway/IRCTC ke hisab se hoga. Bina ticket ya bina TTE ki ijazat khali berth par mat baitho.</p></div>
 
-<div class="card"><h2>📚 Class code guide</h2><p><b>SL</b> Sleeper · <b>3A</b> Third AC · <b>2A</b> Second AC · <b>1A</b> First AC · <b>CC</b> Chair Car · <b>FC</b> First Class</p>
+</div><div class="services" id="services"><h2>Aur services</h2><div class="svcgrid"><a class="svc" target="_blank" rel="noopener" href="https://www.indianrail.gov.in/enquiry/PNR/PnrEnquiry.html?locale=en"><span class="cir">🎫</span><span>PNR status</span></a><a class="svc" target="_blank" rel="noopener" href="https://enquiry.indianrail.gov.in/mntes/"><span class="cir">📍</span><span>Live train</span></a><a class="svc" href="#tatkalcard"><span class="cir">⏰</span><span>Tatkal</span></a><a class="svc" href="#seatfinder"><span class="cir">🪑</span><span>Seat finder</span></a><a class="svc" href="#tteguide"><span class="cir">🧑‍✈️</span><span>TTE card</span></a><a class="svc" href="#guidecard"><span class="cir">📚</span><span>Guide</span></a><a class="svc" target="_blank" rel="noopener" href="https://www.irctc.co.in/online-charts/"><span class="cir">🟢</span><span>Khali berth</span></a><a class="svc" target="_blank" rel="noopener" href="https://www.irctc.co.in/nget/train-search"><span class="cir">🎟️</span><span>Book karo</span></a></div></div><div class="card" id="guidecard"><h2>📚 Guide</h2><h3>Class code</h3><p><b>SL</b> Sleeper · <b>3A</b> Third AC · <b>2A</b> Second AC · <b>1A</b> First AC · <b>CC</b> Chair Car · <b>FC</b> First Class</p>
 <h2>WL aur Vikalp kya hai?</h2><p><b>WL (Waiting List)</b> matlab seat pakki nahi, chart banne par confirm ho sakti hai. <b>Vikalp</b> IRCTC ka option hai jisme seat na mile to dusri train mein confirm seat mil sakti hai — booking ke time IRCTC par chun sakte ho.</p>
 <h2>Quota guide</h2><p><b>GN</b> General · <b>TQ</b> Tatkal · <b>PT</b> Premium Tatkal · <b>LD</b> Ladies · <b>SS</b> Senior Citizen. Chart ke baad khali berth aam taur par General/current booking mein milti hai.</p>
 <h2>Current booking kaise karein?</h2><p>1) Chart banne ke baad yahan train chuno. 2) "IRCTC par khali berth dekho" se berth confirm karo. 3) "IRCTC par ticket book karo" se current booking mein ticket lo, ya station counter/TTE se lo. 4) Bina ticket berth par mat baitho.</p>
@@ -190,6 +243,18 @@ h2{margin:4px 0 10px}.muted{color:#5a6b8c;font-size:14px}.row{display:flex;gap:8
 <div class="note">⚠️ <b>Sach note:</b> Train timing free open data (DataMeet, CC0) se hai, purani ho sakti hai aur running days nahi diye gaye — yatra se pehle IRCTC par confirm karo. Khali berth aur booking hamesha IRCTC par hi hogi; ye site sirf raasta dikhati hai.</div>
 </div>
 
+<nav class="pillnav" id="pillnav">
+<a href="#chartalarm" class="on">🔔 Alarm</a><a href="#trainsearch">🚂 Train</a><a href="#seatfinder">🪑 Seat</a><a href="#services">Aur</a>
+</nav>
+<script>
+(function(){var links=[].slice.call(document.querySelectorAll('#pillnav a'));
+var map={chartalarm:0,trainsearch:1,seatfinder:2,services:3,tteguide:3,guidecard:3,tatkalcard:3};
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){
+es.forEach(function(e){if(e.isIntersecting&&map[e.target.id]!=null){
+links.forEach(function(a,i){a.classList.toggle('on',i===map[e.target.id]);});}});},
+{rootMargin:'-40% 0px -55% 0px'});
+Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});}})();
+</script>
 <div class="modal" id="modal"><div class="sheet"><button class="close" id="close">✕</button><div id="detail"></div></div></div>
 
 <script>
@@ -798,4 +863,10 @@ function tatkal(){const now=new Date();const next=new Date(now);
   const diff=t-now;msg+=`${name}: ${t.toLocaleDateString('hi-IN')} ${h}:00 baje khulega — ${Math.floor(diff/3600e3)} ghante ${Math.floor(diff%3600e3/60e3)} minute bache.<br>`;}
  $('tatkal').innerHTML=msg;}
 tatkal();setInterval(tatkal,60000);
+function tatkalMini(){var now=new Date(),slots=[[10,'AC'],[11,'Sleeper']],best=null;
+for(var i=0;i<slots.length;i++){var t=new Date(now);t.setHours(slots[i][0],0,0,0);
+if(t<now)t.setDate(t.getDate()+1);if(!best||t<best.t)best={t:t,name:slots[i][1]};}
+var d=best.t-now,el=document.getElementById('tatkalmini');
+if(el)el.textContent=best.name+' Tatkal '+Math.floor(d/3600e3)+'h '+Math.floor(d%3600e3/60e3)+'m mein khulega';}
+tatkalMini();setInterval(tatkalMini,60000);
 </script></body></html>
