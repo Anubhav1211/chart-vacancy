@@ -134,6 +134,26 @@ input[type=date]{-webkit-appearance:none;appearance:none;min-height:52px;text-al
 .alarmitem{display:flex;gap:8px;align-items:center;background:#fff;border-radius:14px;padding:10px 12px;margin:8px 0;font-weight:700;color:var(--ink)}
 .alarmitem button{margin-left:auto;border:0;background:#f0eee9;border-radius:999px;padding:8px 12px;font-weight:800;cursor:pointer;min-height:38px}
 @media(max-width:420px){.alarmgrid{grid-template-columns:1fr 1fr}.bigchance{font-size:36px}}
+
+/* ===== Declutter: ek samay par ek hi section ===== */
+.panel{display:none}
+.panel.open{display:block;animation:panelin .25s ease}
+@keyframes panelin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card{padding:22px;margin:14px 0}
+.panelclose{float:right;border:0;background:#f0eee9;color:var(--ink);border-radius:999px;padding:9px 14px;font-weight:800;cursor:pointer;min-height:40px;font-size:13px;margin:0 0 8px 10px}
+.card.hero .panelclose,.card.darkcard .panelclose{background:#ffffff2e;color:#fff}
+.tile.on{outline:3px solid var(--dark);outline-offset:2px}
+.tile.hero-tile.on{outline-color:#fff;box-shadow:0 0 0 5px #ff7a1a66}
+.hint{text-align:center;color:var(--mut);font-size:13px;margin:12px 0 2px}
+.duo{display:block}.duo>.card{margin:14px 0}
+.train{background:#f7f5f1}.stat{background:#f7f5f1}
+details.gacc{border-top:1.5px solid var(--line);padding:4px 0}
+details.gacc summary{cursor:pointer;font-weight:800;font-size:16px;padding:13px 2px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
+details.gacc summary::-webkit-details-marker{display:none}
+details.gacc summary::after{content:'＋';color:var(--mut);font-weight:900}
+details.gacc[open] summary::after{content:'－'}
+details.gacc p{margin:2px 0 14px;line-height:1.55}
+@media(max-width:420px){.card{padding:18px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style></head><body>
 <header><h1>🚂 Chart Vacancy Finder</h1><p>Chart banne ke baad khali berth dekho, ek tap mein IRCTC par book karo</p></header>
@@ -150,8 +170,9 @@ input[type=date]{-webkit-appearance:none;appearance:none;min-height:52px;text-al
 <a class="tile white" href="#tteguide"><span class="ic">🎫</span><span class="arr">↗</span>
 <span class="tt">TTE berth card</span><span class="ts">Train mein berth maangne ka tareeka</span></a>
 </div>
+<p class="hint">👆 Jo kaam hai uska tile dabao — sirf wahi khulega, baaki band rahenge</p>
 
-<div class="card hero" id="chartalarm"><span class="tag">⭐ SABSE KHAS FEATURE</span>
+<div class="card hero panel" id="chartalarm"><span class="tag">⭐ SABSE KHAS FEATURE</span>
 <h2>🔔 Chart Alarm + Berth Chance</h2>
 <p class="muted">Waiting list mein atke ho? Train number, tareekh aur apna WL number daalo — hum batayenge <b>chart kab banega</b>, <b>berth milne ka chance</b> kitna hai, aur chart bante hi khali berth dekhne ke liye <b>alarm</b> laga denge.</p>
 <div class="alarmgrid">
@@ -170,7 +191,7 @@ input[type=date]{-webkit-appearance:none;appearance:none;min-height:52px;text-al
 <div id="savedAlarms"></div>
 <p class="muted">Chance sirf anumaan hai — asal berth chart banne par hi pakki hoti hai. Alarm ke liye calendar reminder sabse pakka hai; phone notification tabhi aayegi jab ye page khula ho.</p></div>
 
-<div class="card" id="trainsearch"><h2>🚂 Train dhundho</h2>
+<div class="card panel" id="trainsearch"><h2>🚂 Train dhundho</h2>
 <div class="grid">
 <div class="sugg"><label>Kahan se (From)</label><input id="from" placeholder="Station ka naam ya code" autocomplete="off"><div class="list" id="fromList"></div></div>
 <div class="sugg"><label>Kahan tak (To)</label><input id="to" placeholder="Station ka naam ya code" autocomplete="off"><div class="list" id="toList"></div></div>
@@ -186,14 +207,13 @@ input[type=date]{-webkit-appearance:none;appearance:none;min-height:52px;text-al
 <div class="chips" id="saved"></div>
 <p class="muted" id="loadmsg">Train data load ho raha hai…</p></div>
 
-<div class="card darkcard" id="tatkalcard"><h2>⏰ Tatkal timer</h2><p id="tatkal" style="font-size:17px;font-weight:700"></p>
-<div class="row"><a class="btn blue" target="_blank" rel="noopener" href="https://www.indianrail.gov.in/enquiry/PNR/PnrEnquiry.html?locale=en">🎫 PNR status</a>
-<a class="btn blue" target="_blank" rel="noopener" href="https://enquiry.indianrail.gov.in/mntes/">📍 Live train (NTES)</a></div></div>
+<div class="card darkcard panel" id="tatkalcard"><h2>⏰ Tatkal timer</h2><p id="tatkal" style="font-size:17px;font-weight:700"></p>
+<p class="muted">PNR status aur live train ke shortcut neeche <b>Aur services</b> mein hain.</p></div>
 
 <div id="results"></div>
 <div id="break"></div>
 
-<div class="duo"><div class="card" id="seatfinder"><h2>🧭 Coach aur seat kahan hai?</h2>
+<div class="duo"><div class="card panel" id="seatfinder"><h2>🧭 Coach aur seat kahan hai?</h2>
 <p class="muted"><b>Train number daalo</b> — us train ke coach dikh jayenge. Coach chuno, seat number daalo, ek nazar mein pata chalega berth kaunsi hai aur coach ke andar kahan padegi.</p>
 <p style="margin:10px 0 2px"><span class="stepno">1</span><b>Train number daalo</b></p>
 <div class="trainrow">
@@ -215,7 +235,7 @@ input[type=date]{-webkit-appearance:none;appearance:none;min-height:52px;text-al
 <div class="legend"><span class="b-lb">LB · Neeche wali</span><span class="b-mb">MB · Beech wali</span><span class="b-ub">UB · Upar wali</span><span class="b-slb">SL · Side neeche</span><span class="b-sub">SU · Side upar</span></div>
 <p class="muted">Sleeper mein 72–80, 3A mein 64–72, 2A mein 46–54 berth hoti hain. Berth ka pattern har bay mein dohrata hai — SL/3A mein 8, 2A mein 6 berth ka bay hota hai.</p></div>
 
-<div class="card ttecard" id="tteguide"><span class="tag" style="background:#0a9d58">TRAIN MEIN KAAM AAYEGA</span>
+<div class="card ttecard panel" id="tteguide"><span class="tag" style="background:#0a9d58">TRAIN MEIN KAAM AAYEGA</span>
 <h2>🎫 TTE se berth lene ka poora card</h2>
 <p class="muted">Chart banne ke baad bhi berth khali reh jaati hai. Sahi tareeke se maango to TTE wahi berth aapko de sakta hai.</p>
 <h3>⏰ Kab aur kahan milega TTE?</h3>
@@ -232,7 +252,7 @@ input[type=date]{-webkit-appearance:none;appearance:none;min-height:52px;text-al
 <p><b>RAC</b> matlab baithne ki jagah pakki, sone ki berth chart/TTE se mil sakti hai. <b>WL</b> ticket chart ke baad confirm na ho to IRCTC e-ticket apne aap cancel/refund ho jata hai aur us par yatra nahi kar sakte — counter ticket ho to TTE se puchh kar hi chadho. <b>Current booking</b> chart banne ke baad IRCTC, station counter ya TTE se hoti hai, train nikalne tak.</p>
 <p class="muted">Ye aam jaankari hai; asal niyam aur kiraya railway/IRCTC ke hisab se hoga. Bina ticket ya bina TTE ki ijazat khali berth par mat baitho.</p></div>
 
-</div><div class="services" id="services"><h2>Aur services</h2><div class="svcgrid"><a class="svc" target="_blank" rel="noopener" href="https://www.indianrail.gov.in/enquiry/PNR/PnrEnquiry.html?locale=en"><span class="cir">🎫</span><span>PNR status</span></a><a class="svc" target="_blank" rel="noopener" href="https://enquiry.indianrail.gov.in/mntes/"><span class="cir">📍</span><span>Live train</span></a><a class="svc" href="#tatkalcard"><span class="cir">⏰</span><span>Tatkal</span></a><a class="svc" href="#seatfinder"><span class="cir">🪑</span><span>Seat finder</span></a><a class="svc" href="#tteguide"><span class="cir">🧑‍✈️</span><span>TTE card</span></a><a class="svc" href="#guidecard"><span class="cir">📚</span><span>Guide</span></a><a class="svc" target="_blank" rel="noopener" href="https://www.irctc.co.in/online-charts/"><span class="cir">🟢</span><span>Khali berth</span></a><a class="svc" target="_blank" rel="noopener" href="https://www.irctc.co.in/nget/train-search"><span class="cir">🎟️</span><span>Book karo</span></a></div></div><div class="card" id="guidecard"><h2>📚 Guide</h2><h3>Class code</h3><p><b>SL</b> Sleeper · <b>3A</b> Third AC · <b>2A</b> Second AC · <b>1A</b> First AC · <b>CC</b> Chair Car · <b>FC</b> First Class</p>
+</div><div class="services panel" id="services"><h2>Aur services</h2><div class="svcgrid"><a class="svc" target="_blank" rel="noopener" href="https://www.indianrail.gov.in/enquiry/PNR/PnrEnquiry.html?locale=en"><span class="cir">🎫</span><span>PNR status</span></a><a class="svc" target="_blank" rel="noopener" href="https://enquiry.indianrail.gov.in/mntes/"><span class="cir">📍</span><span>Live train</span></a><a class="svc" href="#tatkalcard"><span class="cir">⏰</span><span>Tatkal</span></a><a class="svc" href="#seatfinder"><span class="cir">🪑</span><span>Seat finder</span></a><a class="svc" href="#tteguide"><span class="cir">🧑‍✈️</span><span>TTE card</span></a><a class="svc" href="#guidecard"><span class="cir">📚</span><span>Guide</span></a><a class="svc" target="_blank" rel="noopener" href="https://www.irctc.co.in/online-charts/"><span class="cir">🟢</span><span>Khali berth</span></a><a class="svc" target="_blank" rel="noopener" href="https://www.irctc.co.in/nget/train-search"><span class="cir">🎟️</span><span>Book karo</span></a></div></div><div class="card panel" id="guidecard"><h2>📚 Guide</h2><h3>Class code</h3><p><b>SL</b> Sleeper · <b>3A</b> Third AC · <b>2A</b> Second AC · <b>1A</b> First AC · <b>CC</b> Chair Car · <b>FC</b> First Class</p>
 <h2>WL aur Vikalp kya hai?</h2><p><b>WL (Waiting List)</b> matlab seat pakki nahi, chart banne par confirm ho sakti hai. <b>Vikalp</b> IRCTC ka option hai jisme seat na mile to dusri train mein confirm seat mil sakti hai — booking ke time IRCTC par chun sakte ho.</p>
 <h2>Quota guide</h2><p><b>GN</b> General · <b>TQ</b> Tatkal · <b>PT</b> Premium Tatkal · <b>LD</b> Ladies · <b>SS</b> Senior Citizen. Chart ke baad khali berth aam taur par General/current booking mein milti hai.</p>
 <h2>Current booking kaise karein?</h2><p>1) Chart banne ke baad yahan train chuno. 2) "IRCTC par khali berth dekho" se berth confirm karo. 3) "IRCTC par ticket book karo" se current booking mein ticket lo, ya station counter/TTE se lo. 4) Bina ticket berth par mat baitho.</p>
@@ -244,16 +264,59 @@ input[type=date]{-webkit-appearance:none;appearance:none;min-height:52px;text-al
 </div>
 
 <nav class="pillnav" id="pillnav">
-<a href="#chartalarm" class="on">🔔 Alarm</a><a href="#trainsearch">🚂 Train</a><a href="#seatfinder">🪑 Seat</a><a href="#services">Aur</a>
+<a href="#chartalarm">🔔 Alarm</a><a href="#trainsearch">🚂 Train</a><a href="#seatfinder">🪑 Seat</a><a href="#services">Aur</a>
 </nav>
 <script>
-(function(){var links=[].slice.call(document.querySelectorAll('#pillnav a'));
-var map={chartalarm:0,trainsearch:1,seatfinder:2,services:3,tteguide:3,guidecard:3,tatkalcard:3};
-if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){
-es.forEach(function(e){if(e.isIntersecting&&map[e.target.id]!=null){
-links.forEach(function(a,i){a.classList.toggle('on',i===map[e.target.id]);});}});},
-{rootMargin:'-40% 0px -55% 0px'});
-Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});}})();
+/* Declutter: tile dabao -> sirf wahi section khule, baaki band */
+var PANELS=['chartalarm','trainsearch','tatkalcard','seatfinder','tteguide','services','guidecard'];
+var NAVMAP={chartalarm:0,trainsearch:1,seatfinder:2,services:3,tteguide:3,guidecard:3,tatkalcard:3};
+function openPanel(id,scroll){
+  PANELS.forEach(function(p){var el=document.getElementById(p);if(el)el.classList.toggle('open',p===id);});
+  document.querySelectorAll('.tile').forEach(function(t){t.classList.toggle('on',t.getAttribute('href')==='#'+id);});
+  document.querySelectorAll('#pillnav a').forEach(function(a,i){a.classList.toggle('on',NAVMAP[id]===i);});
+  if(history.replaceState)history.replaceState(null,'','#'+id);
+  if(scroll!==false){var el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});}
+}
+function closePanels(){
+  PANELS.forEach(function(p){var el=document.getElementById(p);if(el)el.classList.remove('open');});
+  document.querySelectorAll('.tile.on,#pillnav a.on').forEach(function(a){a.classList.remove('on');});
+  if(history.replaceState)history.replaceState(null,'',location.pathname+location.search);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+(function(){
+  /* results + break journey train-search panel ke andar, taaki alag bheed na bane */
+  var ts=document.getElementById('trainsearch');
+  ['results','break'].forEach(function(id){var el=document.getElementById(id);if(el&&ts)ts.appendChild(el);});
+  /* har panel mein band karne ka button */
+  PANELS.forEach(function(id){var el=document.getElementById(id);if(!el)return;
+    var b=document.createElement('button');b.className='panelclose';b.type='button';
+    b.textContent='✕ Band karo';b.setAttribute('aria-label','Section band karo');
+    b.onclick=closePanels;el.insertBefore(b,el.firstChild);});
+  /* guide + TTE ke lambe hisse accordion mein band */
+  function accordion(cardId,headingSel,openMatch){
+    var card=document.getElementById(cardId);if(!card)return;
+    [].slice.call(card.querySelectorAll(headingSel)).forEach(function(h){
+      var det=document.createElement('details');det.className='gacc';
+      var sum=document.createElement('summary');sum.textContent=h.textContent;
+      det.appendChild(sum);
+      if(openMatch&&h.textContent.indexOf(openMatch)>-1)det.open=true;
+      h.parentNode.insertBefore(det,h);
+      var n=h.nextSibling;
+      while(n&&!(n.nodeType===1&&/^(H2|H3)$/.test(n.tagName))){
+        var nxt=n.nextSibling;det.appendChild(n);n=nxt;}
+      h.remove();
+    });}
+  accordion('guidecard','h3,h2:not(:first-of-type)',null);
+  accordion('tteguide','h3','bolna');
+  /* saare andar wale link tile/nav/services se panel kholein */
+  document.addEventListener('click',function(e){
+    var a=e.target.closest?e.target.closest('a[href^="#"]'):null;if(!a)return;
+    var id=a.getAttribute('href').slice(1);
+    if(PANELS.indexOf(id)>-1){e.preventDefault();openPanel(id);}});
+  /* share/deep link se seedha wahi section */
+  var h=location.hash.slice(1);
+  if(PANELS.indexOf(h)>-1)openPanel(h,false);
+})();
 </script>
 <div class="modal" id="modal"><div class="sheet"><button class="close" id="close">✕</button><div id="detail"></div></div></div>
 
@@ -321,6 +384,7 @@ function findTrains(f,t){
 let sortMode='dep',timeFilter='all',hideGone=false,classFilter='all';
 function search(){
  if(!D)return;
+ if(window.openPanel)openPanel('trainsearch',false);
  const tn=$('tnum').value.trim();
  if(tn){if(D.trains[tn])return openDetail(tn,1);alert('Ye train number nahi mila.');return;}
  fromCode=fromCode||codeOf($('from').value);toCode=toCode||codeOf($('to').value);
@@ -702,7 +766,7 @@ function showTrainCoaches(raw){
 function openSeatForTrain(num,coach,el){
  $('modal').style.display='none';
  const found=showTrainCoaches(num);
- $('seatfinder').scrollIntoView({behavior:'smooth'});
+ openPanel('seatfinder',false);$('seatfinder').scrollIntoView({behavior:'smooth'});
  if(found&&coach)pickCoach(coach,el);
 }
 function pickCoach(code,el){
@@ -767,7 +831,7 @@ function alarmExample(){$('alarmTrain').value='12951';$('alarmWL').value='WL 23'
 function openAlarmForTrain(num){
  $('modal').style.display='none';
  $('alarmTrain').value=num;$('alarmDate').value=$('date').value;
- $('chartalarm').scrollIntoView({behavior:'smooth'});
+ openPanel('chartalarm',false);$('chartalarm').scrollIntoView({behavior:'smooth'});
  if($('alarmWL').value.trim())runAlarm();else $('alarmWL').focus();}
 function runAlarm(){
  const out=$('alarmResult');
