@@ -77,11 +77,45 @@ h2{margin:4px 0 10px}.muted{color:#5a6b8c;font-size:14px}.row{display:flex;gap:8
 .coachgroup .chip.on{background:#ffc400;color:#231900;border-color:#231900}
 .stepno{display:inline-block;background:#0b5cad;color:#fff;border-radius:50%;width:24px;height:24px;line-height:24px;text-align:center;font-weight:900;font-size:14px;margin-right:6px}
 @media(max-width:420px){.trainrow{grid-template-columns:1fr}.trainrow .btn{width:100%}.coachgroup .clabel{min-width:100%}}
+.hero{border:3px solid #ffc400;background:linear-gradient(180deg,#fffdf4,#fff)}
+.hero h2{font-size:24px}.tag{display:inline-block;background:#e91e63;color:#fff;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:900;letter-spacing:.4px}
+.alarmgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.alarmgrid>*{min-width:0}
+.alarmgrid input,.alarmgrid select{font-size:18px;font-weight:700;text-align:center}
+.meter{height:26px;background:#e3efff;border-radius:999px;overflow:hidden;margin:8px 0}
+.meter div{height:100%;border-radius:999px;background:linear-gradient(90deg,#ff8f00,#ffc400,#0a9d58);transition:width .6s}
+.bigchance{font-size:44px;font-weight:900;line-height:1}
+.countdown{font-size:20px;font-weight:900;color:#d96c00}
+.suggcard{background:#f4f9ff;border:2px solid #c9dcff;border-radius:14px;padding:13px;margin:10px 0}
+.suggcard h3{margin:2px 0 6px;font-size:17px}
+.script{background:#fff8e1;border:2px dashed #ffc400;border-radius:14px;padding:13px;font-size:16px;line-height:1.55}
+.ttecard{border:3px solid #0a9d58}
+.alarmitem{display:flex;gap:8px;align-items:center;background:#eef6ff;border-radius:12px;padding:10px 12px;margin:8px 0;font-weight:700}
+.alarmitem button{margin-left:auto;border:0;background:#ffe1e1;border-radius:999px;padding:7px 12px;font-weight:800;cursor:pointer}
+@media(max-width:420px){.alarmgrid{grid-template-columns:1fr 1fr}.bigchance{font-size:36px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <header><h1>🚂 Chart Vacancy Finder</h1><p>Chart banne ke baad khali berth dekho, ek tap mein IRCTC par book karo</p></header>
 <div class="wrap">
 <div class="steps"><div class="step"><b>1️⃣</b>Route chuno</div><div class="step"><b>2️⃣</b>Chart dekho</div><div class="step"><b>3️⃣</b>Berth book karo</div></div>
+
+<div class="card hero" id="chartalarm"><span class="tag">⭐ SABSE KHAS FEATURE</span>
+<h2>🔔 Chart Alarm + Berth Chance</h2>
+<p class="muted">Waiting list mein atke ho? Train number, tareekh aur apna WL number daalo — hum batayenge <b>chart kab banega</b>, <b>berth milne ka chance</b> kitna hai, aur chart bante hi khali berth dekhne ke liye <b>alarm</b> laga denge.</p>
+<div class="alarmgrid">
+<div><label for="alarmTrain">Train number</label><input id="alarmTrain" placeholder="Jaise 12951" inputmode="numeric" autocomplete="off" maxlength="8"></div>
+<div><label for="alarmDate">Yatra ki tareekh</label><input type="date" id="alarmDate"></div>
+<div><label for="alarmWL">Waiting list number</label><input id="alarmWL" placeholder="Jaise WL 23" autocomplete="off" maxlength="12"></div>
+<div><label for="alarmClass">Class</label><select id="alarmClass">
+<option value="SL">SL · Sleeper</option><option value="3A">3A · Third AC</option>
+<option value="3E">3E · AC Economy</option><option value="2A">2A · Second AC</option>
+<option value="1A">1A · First AC</option><option value="CC">CC · Chair Car</option>
+<option value="2S">2S · Second Sitting</option></select></div>
+</div>
+<button class="btn yellow" id="alarmGo">🔔 Chart time aur chance dekho</button>
+<div class="chips"><button class="chip" onclick="alarmExample()">Try karo: 12951 · WL 23 · 3A</button></div>
+<div id="alarmResult"></div>
+<div id="savedAlarms"></div>
+<p class="muted">Chance sirf anumaan hai — asal berth chart banne par hi pakki hoti hai. Alarm ke liye calendar reminder sabse pakka hai; phone notification tabhi aayegi jab ye page khula ho.</p></div>
 
 <div class="card"><h2>Train dhundho</h2>
 <div class="grid">
@@ -128,11 +162,28 @@ h2{margin:4px 0 10px}.muted{color:#5a6b8c;font-size:14px}.row{display:flex;gap:8
 <div class="legend"><span class="b-lb">LB · Neeche wali</span><span class="b-mb">MB · Beech wali</span><span class="b-ub">UB · Upar wali</span><span class="b-slb">SL · Side neeche</span><span class="b-sub">SU · Side upar</span></div>
 <p class="muted">Sleeper mein 72–80, 3A mein 64–72, 2A mein 46–54 berth hoti hain. Berth ka pattern har bay mein dohrata hai — SL/3A mein 8, 2A mein 6 berth ka bay hota hai.</p></div>
 
+<div class="card ttecard" id="tteguide"><span class="tag" style="background:#0a9d58">TRAIN MEIN KAAM AAYEGA</span>
+<h2>🎫 TTE se berth lene ka poora card</h2>
+<p class="muted">Chart banne ke baad bhi berth khali reh jaati hai. Sahi tareeke se maango to TTE wahi berth aapko de sakta hai.</p>
+<h3>⏰ Kab aur kahan milega TTE?</h3>
+<p>Final chart train nikalne se <b>30 minute pehle</b> banta hai. Uske baad IRCTC par khali berth dekho, phir platform par apne coach ke paas khade <b>TTE</b> (kaale coat wala adhikari, haath mein chart/tablet) ko dhoondho. Train chalne ke baad TTE khud har coach mein ticket check karne aata hai — tab bhi maang sakte ho, lekin pehle maangne wale ko pehle milti hai.</p>
+<h3>🗣️ Kya bolna hai? (ye script bolo)</h3>
+<div class="script" id="ttescript">"Sir, mera ticket waiting list mein tha. Chart mein <b>[coach code]</b> ki berth number <b>[number]</b> khali dikh rahi hai. Kripya ye berth mujhe allot kar dijiye, main fark ka kiraya dene ko taiyaar hoon."</div>
+<div class="row" style="margin-top:8px"><button class="btn blue" id="copyScript">📋 Script copy karo</button>
+<button class="btn wa" id="shareTTE">💬 WhatsApp par ye card bhejo</button></div>
+<h3>💰 Kiraya kaise lagega?</h3>
+<p>Jo ticket aapke paas hai (general/2S bhi chalega, bina ticket mat chadho) usse upar ki class ki berth mile to <b>fark ka kiraya + chhota sa charge</b> TTE ko dena hota hai. Paise dekar <b>receipt (EFT) zaroor lo</b> — bina receipt ke berth aapki pakki nahi maani jayegi.</p>
+<h3>🚂 Kaunsi coach mein pehle dekhein?</h3>
+<p>1) Pehle apni class ki coach, khaaskar chart mein khali dikhi berth wali. 2) Phir usi class ki dusri coach. 3) Sleeper full ho to 3A/3E mein khali berth puchho — fark dekar AC mil sakta hai. 4) Bade station par utarne wale yatriyon ki berth aage khali hoti hai, TTE se puchho ki aage kahan khali hogi.</p>
+<h3>📋 RAC / WL ke niyam</h3>
+<p><b>RAC</b> matlab baithne ki jagah pakki, sone ki berth chart/TTE se mil sakti hai. <b>WL</b> ticket chart ke baad confirm na ho to IRCTC e-ticket apne aap cancel/refund ho jata hai aur us par yatra nahi kar sakte — counter ticket ho to TTE se puchh kar hi chadho. <b>Current booking</b> chart banne ke baad IRCTC, station counter ya TTE se hoti hai, train nikalne tak.</p>
+<p class="muted">Ye aam jaankari hai; asal niyam aur kiraya railway/IRCTC ke hisab se hoga. Bina ticket ya bina TTE ki ijazat khali berth par mat baitho.</p></div>
+
 <div class="card"><h2>📚 Class code guide</h2><p><b>SL</b> Sleeper · <b>3A</b> Third AC · <b>2A</b> Second AC · <b>1A</b> First AC · <b>CC</b> Chair Car · <b>FC</b> First Class</p>
 <h2>WL aur Vikalp kya hai?</h2><p><b>WL (Waiting List)</b> matlab seat pakki nahi, chart banne par confirm ho sakti hai. <b>Vikalp</b> IRCTC ka option hai jisme seat na mile to dusri train mein confirm seat mil sakti hai — booking ke time IRCTC par chun sakte ho.</p>
 <h2>Quota guide</h2><p><b>GN</b> General · <b>TQ</b> Tatkal · <b>PT</b> Premium Tatkal · <b>LD</b> Ladies · <b>SS</b> Senior Citizen. Chart ke baad khali berth aam taur par General/current booking mein milti hai.</p>
 <h2>Current booking kaise karein?</h2><p>1) Chart banne ke baad yahan train chuno. 2) "IRCTC par khali berth dekho" se berth confirm karo. 3) "IRCTC par ticket book karo" se current booking mein ticket lo, ya station counter/TTE se lo. 4) Bina ticket berth par mat baitho.</p>
-<h2>TTE se berth kaise maangein?</h2><p>Valid ticket (general/2S bhi chalega) lekar TTE ko coach aur berth number batao jo chart mein khali dikha. Fark ka kiraya aur charge TTE ko dekar receipt zaroor lo.</p>
+<h2>TTE se berth kaise maangein?</h2><p>Upar wale <b>🎫 TTE card</b> mein poora tareeka aur bolne ki script di hai.</p>
 <h2>Cancellation / refund</h2><p>Chart banne se pehle cancel karne par samay ke hisab se katauti hoti hai; chart ke baad aam taur par refund nahi milta (TDR ke khaas case alag hain). Pakki jaankari IRCTC par dekho.</p>
 <h2>Guide</h2><p>Pehla chart train ke origin se nikalne ke lagbhag 10 ghante pehle (ya pichhli raat 8 baje) banta hai, final chart 30 minute pehle. Chart banne ke baad khali berth IRCTC par current booking mein ya TTE se mil sakti hai. Bina ticket/permission ke khali berth par mat baitho — pehle TTE se puchho.</p></div>
 
@@ -178,8 +229,9 @@ function renderSaved(){const s=JSON.parse(localStorage.getItem('cv-saved')||'[]'
 function remember(f,t){let r=JSON.parse(localStorage.getItem('cv-recent')||'[]').filter(x=>x[0]!==f||x[1]!==t);
  r.unshift([f,t]);localStorage.setItem('cv-recent',JSON.stringify(r.slice(0,5)));renderSaved();}
 
-function chartTimes(num,boardDay){
- const t=D.trains[num];const dep=t[3];const origin=new Date($('date').value+'T'+(dep||'00:00')+':00');
+function chartTimes(num,boardDay){return chartTimesFor(num,$('date').value,boardDay);}
+function chartTimesFor(num,dateStr,boardDay){
+ const t=D.trains[num];const dep=t[3];const origin=new Date(dateStr+'T'+(dep||'00:00')+':00');
  origin.setDate(origin.getDate()-(boardDay-1));
  let first=new Date(origin.getTime()-10*3600e3);
  const prevNight=new Date(origin);prevNight.setDate(prevNight.getDate()-1);prevNight.setHours(20,0,0,0);
@@ -247,20 +299,49 @@ function saveRoute(){let s=JSON.parse(localStorage.getItem('cv-saved')||'[]');
  localStorage.setItem('cv-saved',JSON.stringify(s.slice(0,8)));renderSaved();alert('Route save ho gaya ⭐');}
 
 function renderBreak(){
- const first=findTrains(fromCode,toCode);
+ // Khali Berth Wala Route: seedhi train full ho to teen raaste —
+ // (1) pehle wale bade station se chadhna, (2) aage ke station tak ticket,
+ // (3) beech mein train badal kar (break journey). Availability fake nahi
+ // dikhayi jati; har sujhav ka chart alag se check karna hoga.
  const fi=D.stations.findIndex(s=>s[0]===fromCode),ti=D.stations.findIndex(s=>s[0]===toCode);
- const opts=[];
- for(const num in D.schedules){const stops=D.schedules[num];const a=stops.findIndex(s=>s[0]===fi);
-  if(a<0)continue;
-  for(let i=a+1;i<stops.length&&opts.length<40;i++){const mid=stops[i][0];if(mid===ti)continue;
-   const arr1=stops[i][1]>=0?stops[i][1]:stops[i][2];const day1=stops[i][3];
-   const second=findTrains(D.stations[mid][0],toCode).find(y=>{
-     const depAbs=(y.boardDay-1)*1440+y.dep,arrAbs=(day1-stops[a][3])*1440+arr1;
-     return depAbs>=arrAbs+30&&depAbs<arrAbs+720;});
-   if(second){opts.push({n1:num,mid:D.stations[mid],arr1,n2:second.num,dep2:second.dep});break;}}}
- $('break').innerHTML=opts.length?`<div class="card"><h2>🔀 Break journey (1 change)</h2>`+
-  opts.slice(0,6).map(o=>`<p><b>${o.n1}</b> se <b>${o.mid[1]} (${o.mid[0]})</b> ${fmt(o.arr1)} pahuncho, phir <b>${o.n2}</b> ${fmt(o.dep2)} pakdo.</p>`).join('')+
-  `<p class="muted">Dono train ka chart alag-alag check karna hoga.</p></div>`:'';}
+ const before={},after={},opts=[];
+ for(const num in D.schedules){const stops=D.schedules[num];
+  const a=stops.findIndex(s=>s[0]===fi),b=stops.findIndex(s=>s[0]===ti);
+  if(a>0&&b>a){ // train fromCode se hokar toCode jati hai; from se pehle ke station
+   for(let i=Math.max(0,a-15);i<a;i++){
+    const code=D.stations[stops[i][0]][0];
+    if(code===fromCode||code===toCode)continue;
+    if(!before[code])before[code]={code,name:D.stations[stops[i][0]][1],num,dep:stops[i][2]>=0?stops[i][2]:stops[i][1]};}}
+  if(a>=0&&b>a){ // toCode ke aage ke station tak ticket
+   for(let i=b+1;i<Math.min(stops.length,b+3);i++){
+    const code=D.stations[stops[i][0]][0];
+    if(!after[code])after[code]={code,name:D.stations[stops[i][0]][1],num};}}
+  if(a>=0&&opts.length<4){ // break journey
+   for(let i=a+1;i<stops.length;i++){const mid=stops[i][0];if(mid===ti)continue;
+    const arr1=stops[i][1]>=0?stops[i][1]:stops[i][2];const day1=stops[i][3];
+    const second=findTrains(D.stations[mid][0],toCode).find(y=>{
+      const depAbs=(y.boardDay-1)*1440+y.dep,arrAbs=(day1-stops[a][3])*1440+arr1;
+      return depAbs>=arrAbs+30&&depAbs<arrAbs+720;});
+    if(second){opts.push({n1:num,mid:D.stations[mid],arr1,n2:second.num,dep2:second.dep});break;}}}}
+ // Bade station pehle: jo station zyada trains mein aata hai wo bada hai
+ if(!window._stFreq){window._stFreq={};for(const n in D.schedules)for(const st of D.schedules[n])window._stFreq[st[0]]=(window._stFreq[st[0]]||0)+1;}
+ const freq=x=>{const i=D.stations.findIndex(s=>s[0]===x.code);return window._stFreq[i]||0;};
+ const bList=Object.values(before).filter(x=>x.dep>=0).sort((x,y)=>freq(y)-freq(x)).slice(0,3);
+ const aList=Object.values(after).sort((x,y)=>freq(y)-freq(x)).slice(0,3);
+ if(!bList.length&&!aList.length&&!opts.length){$('break').innerHTML='';return;}
+ let h='<div class="card hero"><span class="tag">⭐ KHAS SUJHAV</span><h2>🛤️ Khali Berth Wala Route</h2>'+
+  '<p class="muted">Seedhi train mein waiting list lambi hai? Ye teen raaste aksar kaam karte hain. Har raaste ka chart alag se check karna hoga — khali berth pakki IRCTC chart par hi dikhegi.</p>';
+ if(bList.length)h+='<div class="suggcard"><h3>1️⃣ Pehle wale station se chadho</h3>'+
+  '<p class="muted">Train jahan se shuru hoti hai ya bade station se, wahan ka quota alag hota hai aur berth milne ke chance zyada hote hain. Ticket wahan se lo, chadhna apne station se hi hai — bas boarding station IRCTC par badal lena ya TTE ko bata dena.</p>'+
+  bList.map(x=>`<p><b>${x.name} (${x.code})</b> se <b>${x.num}</b> ${fmt(x.dep)} par chalti hai. <button class="chip" onclick="setRoute('${x.code}','${toCode}')">Ye route dekho</button></p>`).join('')+'</div>';
+ if(aList.length)h+='<div class="suggcard"><h3>2️⃣ Aage ke station tak ticket lo</h3>'+
+  '<p class="muted">Apne station tak waiting hai, lekin usse aage tak ka ticket confirm mil sakta hai kyunki lambi doori ka quota alag hota hai. Aap apne station par hi utar jao, aage jaana zaroori nahi.</p>'+
+  aList.map(x=>`<p><b>${fromCode} → ${x.name} (${x.code})</b> tak <b>${x.num}</b> mein try karo. <button class="chip" onclick="setRoute('${fromCode}','${x.code}')">Ye route dekho</button></p>`).join('')+'</div>';
+ if(opts.length)h+='<div class="suggcard"><h3>3️⃣ Beech mein train badlo (break journey)</h3>'+
+  '<p class="muted">Poora safar ek train mein full hai, lekin do hisso mein berth mil sakti hai — pehla hissa ek train, dusra dusri train. Dono ka chart alag-alag banta hai, isliye chance do jagah banta hai.</p>'+
+  opts.slice(0,4).map(o=>`<p><b>${o.n1}</b> se <b>${o.mid[1]} (${o.mid[0]})</b> ${fmt(o.arr1)} pahuncho, phir <b>${o.n2}</b> ${fmt(o.dep2)} pakdo.</p>`).join('')+'</div>';
+ h+='<p class="muted">⚠️ Ye sujhav route ke hisab se hain, khali berth ka vaada nahi. Booking se pehle IRCTC par chart/availability pakka check karo.</p></div>';
+ $('break').innerHTML=h;}
 
 function openDetail(num,boardDay){
  const t=D.trains[num],c=chartTimes(num,boardDay),[txt,ok]=statusText(c);
@@ -283,7 +364,8 @@ function openDetail(num,boardDay){
  <a class="btn blue" target="_blank" rel="noopener" href="https://enquiry.indianrail.gov.in/mntes/">📍 Live train</a></div>
  <h3>🧭 Is train ke coach aur seat</h3><p>Is train mein class: <b>${t[5].join(', ')||'—'}</b>. Neeche coach chuno to seat finder isi train ke saath khul jayega. Aam kram mein Sleeper (S) ek taraf, Pantry ke baad AC coach (B/M/A/H) hote hain, dono sire par General coach — lekin asal position direction se badal sakti hai. Platform ke coach display board se confirm karo.</p>
  ${trainCoachChipsHtml(num,true)}
- <button class="btn yellow" onclick="openSeatForTrain('${num}')">🪑 Train ${num} ke coach/seat dekho</button>
+ <button class="btn yellow" onclick="openSeatForTrain('${num}')">🪑 Train ${num} ke coach/seat dekho</button><br>
+ <button class="btn green" onclick="openAlarmForTrain('${num}')">🔔 Is train ka Chart Alarm + Berth Chance</button>
  <h3>Station list</h3><div class="tl">${stops.map(s=>`<div><b>${fmt(s[2]>=0?s[2]:s[1])}</b> ${stName(s[0])} <span class="muted">din ${s[3]}</span></div>`).join('')}</div>`;
  $('modal').style.display='block';}
 $('close').onclick=()=>$('modal').style.display='none';
@@ -571,6 +653,143 @@ $('seatTrainNum').addEventListener('input',e=>{
  if(num&&D&&D.trains[num]&&num!==seatTrain)showTrainCoaches(num);   // 5 ank pure hote hi coach khul jayein
  else if(!num)seatTrain=null;
 });
+
+
+// ===== Chart Alarm + Berth Chance =====
+// Chance anumaan hai: WL number, class ki berth sankhya aur quota ke
+// aam anubhav par aadharit. Asal parinaam chart par nirbhar hai.
+function parseWL(raw){
+ const str=String(raw||'').trim().toUpperCase().replace(/\s+/g,'');
+ if(!str)return null;
+ const m=str.match(/^(GNWL|RLWL|PQWL|TQWL|LDWL|SSWL|WL|RAC)?(\d{1,3})$/);
+ if(!m)return null;
+ return{quota:m[1]||'WL',num:Number(m[2])};}
+function berthChance(wl,cls,trainName){
+ const cap={'SL':45,'3E':35,'3A':30,'CC':25,'2S':40,'2A':18,'1A':8}[cls]||30;
+ const reasons=[];
+ if(wl.quota==='RAC'){
+  return{pct:80,label:'Bahut zyada chance',reasons:[
+   'RAC mein baithne ki jagah pakki hoti hai — sone ki berth chart ya TTE se milne ka chance bahut zyada rehta hai.',
+   cls+' class mein berth ki sankhya ke hisab se RAC aam taur par confirm ho jata hai.']};}
+ let pct=95/(1+Math.exp((wl.num-cap)/(cap*0.45)));
+ const qf={'GNWL':1,'WL':1,'RLWL':0.75,'PQWL':0.65,'TQWL':0.45,'LDWL':0.8,'SSWL':0.8}[wl.quota]||1;
+ pct*=qf;
+ const name=String(trainName||'').toLowerCase();
+ let tf=1;
+ if(/rajdhani|duronto|shatabdi|vande/.test(name))tf=0.85;
+ else if(/garib/.test(name))tf=1.05;
+ pct*=tf;
+ pct=Math.max(2,Math.min(97,Math.round(pct)));
+ reasons.push(wl.quota+' '+wl.num+' hai — '+cls+' class mein aam taur par lagbhag '+cap+' waiting tak berth milne ka achha chance rehta hai.');
+ if(wl.quota==='RLWL'||wl.quota==='PQWL')reasons.push(wl.quota+' quota chhota hota hai, isliye chance General quota se kam rakha gaya hai.');
+ if(wl.quota==='TQWL')reasons.push('Tatkal waiting list ka chance sabse kam hota hai — chart ke baad khali berth current booking mein dekhna zyada kaam aayega.');
+ if(tf<1)reasons.push('Ye premium train hai, isme cancellation kam hota hai, isliye chance thoda kam rakha hai.');
+ if(tf>1)reasons.push('Is train mein berth zyada hoti hain, isliye chance thoda zyada rakha hai.');
+ const label=pct>=75?'Bahut zyada chance':pct>=55?'Achha chance':pct>=35?'Beech ka chance — chart ka intezaar karo':'Kam chance — dusra raasta bhi rakho';
+ return{pct,label,reasons};}
+function fmtDT(d){return d.toLocaleString('hi-IN',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});}
+function countdownText(ts){
+ const diff=ts-Date.now();
+ if(diff<=0)return 'Samay ho gaya — abhi khali berth dekho!';
+ const d=Math.floor(diff/86400e3),h=Math.floor(diff%86400e3/3600e3),m=Math.floor(diff%3600e3/60e3),sec=Math.floor(diff%60e3/1e3);
+ return (d?d+' din ':'')+h+' ghante '+m+' minute '+sec+' second bache';}
+setInterval(()=>{document.querySelectorAll('[data-countdown]').forEach(el=>{
+ el.textContent=countdownText(Number(el.dataset.countdown));});},1000);
+let alarmState=null;
+function alarmExample(){$('alarmTrain').value='12951';$('alarmWL').value='WL 23';$('alarmClass').value='3A';
+ const d=new Date();d.setDate(d.getDate()+1);
+ $('alarmDate').value=d.toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'});runAlarm();}
+function openAlarmForTrain(num){
+ $('modal').style.display='none';
+ $('alarmTrain').value=num;$('alarmDate').value=$('date').value;
+ $('chartalarm').scrollIntoView({behavior:'smooth'});
+ if($('alarmWL').value.trim())runAlarm();else $('alarmWL').focus();}
+function runAlarm(){
+ const out=$('alarmResult');
+ if(!D){out.innerHTML='<div class="bigres err"><p class="where">⏳ Train data load ho raha hai — ek pal ruko.</p></div>';return;}
+ const num=normTrainNum($('alarmTrain').value);
+ if(!num||!D.trains[num]){out.innerHTML='<div class="bigres err"><div class="berthname" style="font-size:20px">🚂 Train nahi mili</div><p class="where">Train number 5 ank ka daalo, jaise <b>12951</b> — ticket ya board par likha number.</p></div>';return;}
+ const dateStr=$('alarmDate').value;
+ if(!dateStr){out.innerHTML='<div class="bigres err"><p class="where">📅 Yatra ki tareekh chuno.</p></div>';return;}
+ const wl=parseWL($('alarmWL').value);
+ if(!wl){out.innerHTML='<div class="bigres err"><div class="berthname" style="font-size:20px">🎫 WL number samajh nahi aaya</div><p class="where">Aise likho: <b>WL 23</b>, <b>GNWL 12</b>, <b>RLWL 8</b> ya <b>RAC 5</b> — ticket par jaisa likha hai.</p></div>';return;}
+ const cls=$('alarmClass').value,t=D.trains[num];
+ const c=chartTimesFor(num,dateStr,1);
+ const ch=berthChance(wl,cls,t[0]);
+ alarmState={num,dateStr,wl:$('alarmWL').value.trim().toUpperCase(),cls,first:c.first.getTime(),final:c.final.getTime()};
+ const clsWarn=!(t[5]||[]).includes(cls)?'<p class="where">⚠️ <b>Dhyaan do:</b> '+cls+' class is train ki class list ('+(t[5]||[]).join(', ')+') mein nahi dikh rahi — class dobara check karo.</p>':'';
+ out.innerHTML='<div class="bigres">'+
+  '<div class="who">🚂 '+num+' · '+t[0]+'<br>'+stationLabel(t[1])+' → '+stationLabel(t[2])+' · '+dateStr+' · '+wl.quota+' '+wl.num+' · '+cls+'</div>'+clsWarn+
+  '<div class="bigchance">'+ch.pct+'%</div><div class="meter"><div style="width:'+ch.pct+'%"></div></div>'+
+  '<p class="where"><b>'+ch.label+'</b> — berth milne ka anumaanit chance</p>'+
+  ch.reasons.map(r=>'<p class="where">• '+r+'</p>').join('')+
+  '<p class="where">🟠 <b>Pehla chart:</b> '+fmtDT(c.first)+'<br><span class="countdown" data-countdown="'+c.first.getTime()+'">'+countdownText(c.first.getTime())+'</span></p>'+
+  '<p class="where">🟢 <b>Final chart:</b> '+fmtDT(c.final)+' (train nikalne se 30 minute pehle)<br><span class="countdown" data-countdown="'+c.final.getTime()+'">'+countdownText(c.final.getTime())+'</span></p>'+
+  '<p class="muted">Chart ka samay train ke origin station se nikalne ke hisab se hai. Beech ke station se chadhna hai to chart isse pehle bhi ban sakta hai — pehle chart ke samay se hi dekhna shuru kar do.</p>'+
+  '<div class="row"><button class="btn yellow" onclick="alarmICS()">📅 Calendar alarm lagao</button>'+
+  '<button class="btn blue" onclick="alarmNotify()">🔔 Phone notification</button></div><br>'+
+  '<a class="btn green" target="_blank" rel="noopener" href="https://www.irctc.co.in/online-charts/">🟢 Chart bante hi khali berth dekho (IRCTC)</a><br>'+
+  '<button class="btn blue" onclick="saveAlarm()">⭐ Ye alarm save karo</button>'+
+  '<p class="muted">⚠️ Chance sirf anumaan hai, vaada nahi. Asal berth chart banne par hi pakki hoti hai — chart ke samay IRCTC par zaroor check karo.</p></div>';
+ out.scrollIntoView({behavior:'smooth',block:'nearest'});}
+function alarmICS(){
+ if(!alarmState)return;
+ const f=x=>new Date(x).toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
+ const ics='BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nDTSTART:'+f(alarmState.first)+
+  '\nDTEND:'+f(alarmState.first+30*60e3)+
+  '\nSUMMARY:🚂 Train '+alarmState.num+' ka chart banega — khali berth dekho'+
+  '\nDESCRIPTION:'+alarmState.wl+' · '+alarmState.cls+' · Yatra '+alarmState.dateStr+
+  '\\nKhali berth: https://www.irctc.co.in/online-charts/\\nFinal chart: '+fmtDT(new Date(alarmState.final))+
+  '\nBEGIN:VALARM\nTRIGGER:-PT15M\nACTION:DISPLAY\nDESCRIPTION:Chart banne wala hai — khali berth dekho\nEND:VALARM'+
+  '\nEND:VEVENT\nEND:VCALENDAR';
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));
+ a.download='chart-alarm-'+alarmState.num+'.ics';a.click();}
+async function alarmNotify(){
+ if(!alarmState)return;
+ if(!('Notification' in window)){alert('Is browser mein notification nahi chalta — calendar alarm lagao, wo sabse pakka hai.');return;}
+ const perm=await Notification.requestPermission();
+ if(perm!=='granted'){alert('Notification ki ijazat nahi mili — calendar alarm lagao, wo sabse pakka hai.');return;}
+ const wait=alarmState.first-Date.now();
+ if(wait<=0){new Notification('🚂 Chart ban gaya hoga!',{body:'Train '+alarmState.num+' ki khali berth abhi IRCTC par dekho.'});return;}
+ if(wait>6*3600e3){alert('Notification ijazat mil gayi, lekin chart 6 ghante se zyada door hai — page band hone par notification nahi aayegi. Calendar alarm zaroor lagao.');}
+ setTimeout(()=>new Notification('🚂 Chart ban gaya hoga!',{body:'Train '+alarmState.num+' ('+alarmState.wl+') ki khali berth abhi IRCTC par dekho.'}),Math.min(wait,6*3600e3));
+ alert('🔔 Notification set ho gaya. Ye page khula rakho — page band karne par calendar alarm hi kaam aayega.');}
+function saveAlarm(){
+ if(!alarmState)return;
+ let s=JSON.parse(localStorage.getItem('cv-alarms')||'[]');
+ s=s.filter(x=>!(x.num===alarmState.num&&x.dateStr===alarmState.dateStr));
+ s.unshift(alarmState);localStorage.setItem('cv-alarms',JSON.stringify(s.slice(0,6)));
+ renderAlarms();alert('⭐ Alarm save ho gaya — wapas aane par yahin dikhega.');}
+function renderAlarms(){
+ const s=JSON.parse(localStorage.getItem('cv-alarms')||'[]');
+ $('savedAlarms').innerHTML=s.length?'<h3 style="margin:14px 0 4px">⭐ Mere saved chart alarm</h3>'+
+  s.map((x,i)=>'<div class="alarmitem"><span>🚂 '+x.num+' · '+x.dateStr+' · '+x.wl+' · '+x.cls+
+   '<br><span class="countdown" style="font-size:15px" data-countdown="'+x.first+'">'+countdownText(x.first)+'</span></span>'+
+   '<button onclick="loadAlarm('+i+')">Dekho</button><button onclick="deleteAlarm('+i+')">✕</button></div>').join(''):'';}
+function loadAlarm(i){
+ const x=JSON.parse(localStorage.getItem('cv-alarms')||'[]')[i];if(!x)return;
+ $('alarmTrain').value=x.num;$('alarmDate').value=x.dateStr;$('alarmWL').value=x.wl;$('alarmClass').value=x.cls;
+ runAlarm();}
+function deleteAlarm(i){
+ let s=JSON.parse(localStorage.getItem('cv-alarms')||'[]');s.splice(i,1);
+ localStorage.setItem('cv-alarms',JSON.stringify(s));renderAlarms();}
+$('alarmGo').onclick=runAlarm;
+['alarmTrain','alarmWL'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter')runAlarm();}));
+$('alarmDate').value=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'});
+renderAlarms();
+
+// ===== TTE card share =====
+$('copyScript').onclick=async()=>{
+ await navigator.clipboard.writeText('Sir, mera ticket waiting list mein tha. Chart mein [coach code] ki berth number [number] khali dikh rahi hai. Kripya ye berth mujhe allot kar dijiye, main fark ka kiraya dene ko taiyaar hoon.');
+ $('copyScript').textContent='Copy ho gaya ✓';};
+$('shareTTE').onclick=()=>{
+ const msg='🎫 TTE se berth lene ka tareeka\n\n'+
+ '1) Final chart train nikalne se 30 minute pehle banta hai — IRCTC par khali berth dekho: https://www.irctc.co.in/online-charts/\n'+
+ '2) Platform par coach ke paas TTE ko dhoondho, pehle maangne wale ko pehle milti hai.\n'+
+ '3) Bolo: "Sir, mera ticket waiting list mein tha. Chart mein [coach] ki berth [number] khali dikh rahi hai. Kripya ye berth mujhe allot kar dijiye, main fark ka kiraya dene ko taiyaar hoon."\n'+
+ '4) Fark ka kiraya + charge dekar receipt (EFT) zaroor lo.\n'+
+ '5) Bina ticket berth par mat baitho.\n\nPoora card yahan hai: https://tinyurl.com/chartvacancy';
+ window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');};
 
 function tatkal(){const now=new Date();const next=new Date(now);
  const slots=[[10,'AC Tatkal (2A/3A/CC)'],[11,'Sleeper Tatkal (SL)']];
