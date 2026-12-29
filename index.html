@@ -278,6 +278,7 @@ textarea{display:block;width:100%;max-width:100%;padding:13px;border:1.5px solid
 <label class="sr-only" for="heroQ" style="position:absolute;left:-9999px">Train number ya station khojo</label>
 <input id="heroQ" placeholder="Train number (12951) ya station likho…" autocomplete="off">
 <button type="submit" aria-label="Khojo">Khojo →</button></form>
+<p class="muted" id="heroLoad" aria-live="polite" style="color:#cfe8ff;margin:8px 2px 0">⏳ Train data load ho raha hai…</p>
 <div class="hero-stats"><span>⏰ <span id="heroTatkal">Tatkal: AC 10 baje · Sleeper 11 baje</span></span><span>🔔 Chart Alarm</span><span>🪑 Coach-seat map</span></div>
 <div class="track" aria-hidden="true"><span class="train-anim">🚄</span></div>
 </section>
@@ -466,8 +467,31 @@ const $=id=>document.getElementById(id);
 const fmt=m=>m<0?'—':String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
 const stName=i=>D.stations[i][1]+' ('+D.stations[i][0]+')';
 $('date').value=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'});
-Promise.all(['stations','trains','sched-0','sched-1','sched-2','sched-3','sched-4','sched-5'].map(n=>fetch('data/'+n+'.json').then(r=>r.json()))).then(p=>{D={stations:p[0],trains:p[1],schedules:Object.assign({},...p.slice(2))};$('loadmsg').textContent=D.stations.length.toLocaleString()+' station, '+Object.keys(D.trains).length.toLocaleString()+' trains taiyaar hain.';init();})
-.catch(()=>$('loadmsg').textContent='Data load nahi hua, internet check karke refresh karo.');
+let pendingSearch=false,schedReady=false;
+function setLoad(t){$('loadmsg').textContent=t;const h=$('heroLoad');if(h)h.textContent=t;}
+function fetchJson(n){return fetch('data/'+n+'.json').then(r=>{if(!r.ok)throw new Error(n+' '+r.status);return r.json();});}
+function loadData(){
+ setLoad('⏳ Train data load ho raha hai…');
+ // Pehle chhoti files (station + train list) — train number search turant chale.
+ // Badi schedule files peeche load hongi, route search unke baad.
+ Promise.all(['stations','trains'].map(fetchJson)).then(p=>{
+  D={stations:p[0],trains:p[1],schedules:{}};
+  setLoad('✅ '+D.stations.length.toLocaleString()+' station, '+Object.keys(D.trains).length.toLocaleString()+' trains taiyaar hain. Route data peeche load ho raha hai…');
+  init();
+  if(pendingSearch){pendingSearch=false;search();}
+  return Promise.all(['sched-0','sched-1','sched-2','sched-3','sched-4','sched-5'].map(fetchJson));
+ }).then(parts=>{
+  if(!parts)return;
+  D.schedules=Object.assign({},...parts);schedReady=true;
+  setLoad('✅ '+D.stations.length.toLocaleString()+' station, '+Object.keys(D.trains).length.toLocaleString()+' trains taiyaar hain.');
+  if(pendingSearch){pendingSearch=false;search();}
+ }).catch(()=>{
+  setLoad('⚠️ Data load nahi hua — internet check karo, phir dobara try karo.');
+  $('loadmsg').innerHTML='⚠️ Data load nahi hua — internet check karo. <button class="chip" onclick="loadData()">🔄 Dobara try karo</button>';
+  const h=$('heroLoad');if(h)h.innerHTML='⚠️ Data load nahi hua — internet check karke <button class="chip" onclick="loadData()">🔄 dobara try karo</button>';
+ });
+}
+loadData();
 
 function suggest(input,list,set){
  input.addEventListener('input',()=>{set(null);const q=input.value.trim().toLowerCase();list.innerHTML='';
@@ -523,10 +547,15 @@ function findTrains(f,t){
 
 let sortMode='dep',timeFilter='all',hideGone=false,classFilter='all';
 function search(){
- if(!D)return;
  if(window.openPanel)openPanel('trainsearch',false);
- const tn=$('tnum').value.trim();
- if(tn){if(D.trains[tn])return openDetail(tn,1);alert('Ye train number nahi mila.');return;}
+ if(!D){pendingSearch=true;setLoad('⏳ Train data load ho raha hai — load hote hi aapki search apne aap chalegi…');
+  $('results').innerHTML='<div class="card">⏳ Train data load ho raha hai, ek pal ruko — search apne aap chalegi.</div>';return;}
+ const tnRaw=$('tnum').value.trim();
+ const tn=/^\d{1,5}$/.test(tnRaw)?tnRaw.padStart(5,'0'):tnRaw;
+ if(tnRaw){if(D.trains[tn])return openDetail(tn,1);
+  $('results').innerHTML='<div class="card">🚂 Train <b>'+tnRaw+'</b> nahi mili — number dobara check karo, jaise <b>12951</b>.</div>';return;}
+ if(!schedReady){pendingSearch=true;
+  $('results').innerHTML='<div class="card">⏳ Route data load ho raha hai, ek pal ruko — trains apne aap dikhengi.</div>';return;}
  fromCode=fromCode||codeOf($('from').value);toCode=toCode||codeOf($('to').value);
  if(!fromCode||!toCode){alert('Pehle dono station list se chuno.');return;}
  remember(fromCode,toCode);
@@ -614,7 +643,10 @@ function renderBreak(){
 
 function openDetail(num,boardDay){
  const t=D.trains[num],c=chartTimes(num,boardDay),[txt,ok]=statusText(c);
- const stops=D.schedules[num];
+ const stops=D.schedules[num]||[];
+ if(!schedReady){$('detail').innerHTML='<h2>🚂 '+num+' '+t[0]+'</h2><p>⏳ Station list load ho rahi hai, ek pal ruko…</p>';
+  $('modal').style.display='block';
+  const iv=setInterval(()=>{if(schedReady){clearInterval(iv);openDetail(num,boardDay);}},400);return;}
  const dateStr=$('date').value;
  $('detail').innerHTML=`<h2><span class="tnum" style="color:${ok?'#087f45':'#d96c00'}">${num}</span> ${t[0]}</h2>
  <p><span class="badge" style="background:${ok?'#0a9d58':'#ff8f00'}">${txt}</span></p>
@@ -1086,8 +1118,8 @@ tatkalMini();setInterval(tatkalMini,60000);
 document.getElementById('heroSearch').addEventListener('submit',function(e){
   e.preventDefault();var q=document.getElementById('heroQ').value.trim();
   openPanel('trainsearch');
-  if(/^\d{4,5}$/.test(q)){var t=document.getElementById('tnum');t.value=q;
-    setTimeout(function(){document.getElementById('search').click();},60);}
+  if(/^\d{1,5}$/.test(q)){var t=document.getElementById('tnum');t.value=q;
+    if(window.search)search();else document.getElementById('search').click();}
   else if(q){var f=document.getElementById('from');f.value=q;
     f.dispatchEvent(new Event('input',{bubbles:true}));f.focus();}
 });
