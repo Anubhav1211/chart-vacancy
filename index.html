@@ -3,37 +3,42 @@
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b5cad"><link rel="icon" href="icon.svg">
 <meta name="description" content="Train chart kab banega jaano, ek tap mein IRCTC par khali berth dekho aur ticket book karo.">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#eef4ff;color:#14213d}
+*{box-sizing:border-box}html,body{overflow-x:clip;max-width:100%}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#eef4ff;color:#14213d}
 header{background:linear-gradient(135deg,#0b5cad,#00a6a6);color:#fff;padding:22px 16px 18px;text-align:center}
 header h1{margin:0;font-size:30px}header p{margin:6px 0 0;opacity:.95}
-.wrap{max-width:920px;margin:0 auto;padding:14px}
-.steps{display:flex;gap:8px;margin:12px 0}.step{flex:1;background:#fff;border-radius:14px;padding:10px;text-align:center;font-weight:600;font-size:14px;box-shadow:0 2px 8px #0001}
+.wrap{max-width:920px;width:100%;margin:0 auto;padding:14px}
+.steps{display:flex;gap:8px;margin:12px 0}.step{flex:1;min-width:0;overflow-wrap:break-word;background:#fff;border-radius:14px;padding:10px;text-align:center;font-weight:600;font-size:14px;box-shadow:0 2px 8px #0001}
 .step b{display:block;font-size:20px}
-.card{background:#fff;border-radius:18px;padding:16px;box-shadow:0 4px 18px #0002;margin:12px 0}
+.card{background:#fff;border-radius:18px;padding:16px;box-shadow:0 4px 18px #0002;margin:12px 0;max-width:100%;overflow:hidden}
 label{font-size:13px;font-weight:700;color:#0b5cad}
-input,select{width:100%;padding:13px;border:2px solid #c9dcff;border-radius:12px;font-size:16px;margin:4px 0 10px;background:#fff}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:560px){.grid{grid-template-columns:1fr}}
+input,select{display:block;width:100%;max-width:100%;min-width:0;padding:13px;border:2px solid #c9dcff;border-radius:12px;font-size:16px;margin:4px 0 10px;background:#fff}
+input[type=date]{-webkit-appearance:none;appearance:none;min-height:52px;text-align:left}input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}.grid>*{min-width:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:560px){.grid{grid-template-columns:1fr}}
 .btn{display:block;width:100%;padding:15px;border:0;border-radius:14px;font-size:18px;font-weight:800;cursor:pointer;text-align:center;text-decoration:none}
 .yellow{background:#ffc400;color:#231900}.green{background:#0a9d58;color:#fff}.blue{background:#0b5cad;color:#fff}.wa{background:#25d366;color:#063}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.chip{border:0;background:#e3efff;color:#0b3d73;padding:9px 13px;border-radius:999px;font-weight:700;cursor:pointer}
 .chip.on{background:#0b5cad;color:#fff}
-.sugg{position:relative}.list{position:absolute;z-index:5;left:0;right:0;background:#fff;border:1px solid #c9dcff;border-radius:12px;overflow:hidden;box-shadow:0 8px 24px #0003}
+.sugg{position:relative;min-width:0}.list{position:absolute;z-index:5;left:0;right:0;background:#fff;border:1px solid #c9dcff;border-radius:12px;overflow:hidden;box-shadow:0 8px 24px #0003}
 .list div{padding:11px 13px;cursor:pointer}.list div:hover{background:#eef4ff}
 .train{background:#fff;border-radius:16px;padding:14px;margin:10px 0;box-shadow:0 3px 12px #0001;cursor:pointer;border-left:8px solid #ff8f00}
 .train.ready{border-left-color:#0a9d58}.train.next{outline:3px solid #ffc400}
 .tnum{font-size:20px;font-weight:900}.ready .tnum{color:#087f45}.train:not(.ready) .tnum{color:#d96c00}
 .badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:800;color:#fff;background:#ff8f00}
-.ready .badge{background:#0a9d58}.times{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:17px}
+.ready .badge{background:#0a9d58}.times{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:17px;gap:6px}.times>*{min-width:0}
 .times small{display:block;color:#5a6b8c;font-size:12px}.dur{color:#7b2d8b;font-weight:800;font-size:14px;text-align:center}
-.stats{display:flex;gap:8px;flex-wrap:wrap}.stat{flex:1;min-width:120px;background:#fff3d6;border-radius:14px;padding:10px;text-align:center;font-weight:700}
-.modal{position:fixed;inset:0;background:#0008;display:none;z-index:20;overflow:auto}.sheet{background:#fff;max-width:760px;margin:24px auto;border-radius:20px;padding:18px}
+.stats{display:flex;gap:8px;flex-wrap:wrap}.stat{flex:1;min-width:100px;background:#fff3d6;border-radius:14px;padding:10px;text-align:center;font-weight:700}
+.modal{position:fixed;inset:0;background:#0008;display:none;z-index:20;overflow:auto}.sheet{background:#fff;max-width:760px;width:calc(100% - 24px);margin:24px auto;border-radius:20px;padding:18px}
 .close{float:right;border:0;background:#ffe1e1;border-radius:50%;width:38px;height:38px;font-size:18px;cursor:pointer}
 .tl{border-left:3px solid #c9dcff;margin:12px 0 12px 8px;padding-left:16px}.tl div{margin:8px 0}
 .copy{background:#eef4ff;border:1px dashed #0b5cad;border-radius:10px;padding:9px 12px;font-weight:700;cursor:pointer}
 .coach{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.berth{border-radius:10px;padding:9px;text-align:center;color:#fff;font-weight:800;font-size:13px}
 .lb{background:#0a9d58}.mb{background:#0b5cad}.ub{background:#7b2d8b}.slb{background:#e91e63}.sub{background:#ff8f00}
 .note{background:#fff8e1;border:1px solid #ffc400;border-radius:14px;padding:12px;font-size:14px}
-h2{margin:4px 0 10px}.muted{color:#5a6b8c;font-size:14px}.row{display:flex;gap:8px;flex-wrap:wrap}.row .btn{flex:1;min-width:150px;font-size:16px;padding:13px}
+h2{margin:4px 0 10px}.muted{color:#5a6b8c;font-size:14px}.row{display:flex;gap:8px;flex-wrap:wrap}.row .btn{flex:1;min-width:130px;font-size:16px;padding:13px}
+.strip{display:flex;gap:5px;overflow-x:auto;padding:6px 2px;-webkit-overflow-scrolling:touch}
+.strip div{flex:0 0 auto;border-radius:10px;padding:8px 10px;color:#fff;font-weight:800;font-size:13px;text-align:center}
+.eng{background:#37474f}.gen{background:#78909c}.slc{background:#0a9d58}.acc{background:#0b5cad}.pc{background:#e91e63}.grd{background:#5d4037}
+.seatres{background:#eef6ff;border:2px solid #0b5cad;border-radius:14px;padding:13px;margin-top:10px}
+.berth.me{outline:4px solid #ffc400;transform:scale(1.06)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <header><h1>🚂 Chart Vacancy Finder</h1><p>Chart banne ke baad khali berth dekho, ek tap mein IRCTC par book karo</p></header>
@@ -63,8 +68,17 @@ h2{margin:4px 0 10px}.muted{color:#5a6b8c;font-size:14px}.row{display:flex;gap:8
 <div id="results"></div>
 <div id="break"></div>
 
-<div class="card"><h2>🛏️ Coach berth layout</h2><div class="coach" id="coach"></div>
-<p class="muted">LB = Lower, MB = Middle, UB = Upper, SL = Side Lower, SU = Side Upper. Sleeper coach mein aam taur par 72 berth hoti hain.</p></div>
+<div class="card" id="seatfinder"><h2>🧭 Coach aur seat kahan hai?</h2>
+<p class="muted">Ticket par likha coach code (jaise <b>B4, S7, A1, C2</b>) aur seat/berth number daalo — class, berth type aur coach ke andar ki jagah bata denge.</p>
+<div class="grid"><div><label>Coach code</label><input id="coachcode" placeholder="Jaise B4 ya S7" autocomplete="off" style="text-transform:uppercase"></div>
+<div><label>Seat / berth number</label><input id="seatno" placeholder="Jaise 23" inputmode="numeric"></div></div>
+<button class="btn yellow" id="findseat">🪑 Meri seat dekho</button>
+<div id="seatresult"></div>
+<h3 style="margin:18px 0 4px">🚂 Coach train mein kahan hota hai? (aam kram)</h3>
+<div class="strip"><div class="eng">🚂<br>Engine</div><div class="gen">GEN<br>General</div><div class="slc">S1–S…<br>Sleeper</div><div class="pc">PC<br>Pantry</div><div class="acc">B / M<br>3A · 3E</div><div class="acc">A<br>2A</div><div class="acc">H<br>1A</div><div class="gen">GEN<br>General</div><div class="grd">Guard<br>van</div></div>
+<p class="muted">Ye sirf aam kram hai — asal coach position har train aur direction mein badal sakti hai, aur coach number badhne ka matlab usi class ke block mein aage badhna hai. Platform par <b>coach position display board / announcement</b> se pakka confirm karo; wahi batayega coach engine ki taraf hai ya peeche.</p>
+<h3 style="margin:16px 0 8px">🛏️ Ek bay ka berth layout (SL / 3A)</h3><div class="coach" id="coach"></div>
+<p class="muted">LB = Lower, MB = Middle, UB = Upper, SL = Side Lower, SU = Side Upper. Sleeper mein 72–80 aur 3A mein 64–72 berth hoti hain; pattern har 8 number par dohrata hai.</p></div>
 
 <div class="card"><h2>📚 Class code guide</h2><p><b>SL</b> Sleeper · <b>3A</b> Third AC · <b>2A</b> Second AC · <b>1A</b> First AC · <b>CC</b> Chair Car · <b>FC</b> First Class</p>
 <h2>WL aur Vikalp kya hai?</h2><p><b>WL (Waiting List)</b> matlab seat pakki nahi, chart banne par confirm ho sakti hai. <b>Vikalp</b> IRCTC ka option hai jisme seat na mile to dusri train mein confirm seat mil sakti hai — booking ke time IRCTC par chun sakte ho.</p>
@@ -221,6 +235,8 @@ function openDetail(num,boardDay){
  <div class="row"><button class="btn wa" onclick="shareWA('${num}')">WhatsApp par bhejo</button>
  <button class="btn yellow" onclick="reminder('${num}',${c.first.getTime()})">🔔 Chart reminder</button>
  <a class="btn blue" target="_blank" rel="noopener" href="https://enquiry.indianrail.gov.in/mntes/">📍 Live train</a></div>
+ <h3>🧭 Coach position</h3><p>Is train mein class: <b>${t[5].join(', ')||'—'}</b>. Aam kram mein Sleeper (S) ek taraf, Pantry ke baad AC coach (B/M/A/H) hote hain, dono sire par General coach — lekin asal position direction se badal sakti hai. Platform ke coach display board se confirm karo.</p>
+ <button class="btn yellow" onclick="document.getElementById('modal').style.display='none';document.getElementById('seatfinder').scrollIntoView({behavior:'smooth'})">🪑 Apni coach/seat ki jagah dekho</button>
  <h3>Station list</h3><div class="tl">${stops.map(s=>`<div><b>${fmt(s[2]>=0?s[2]:s[1])}</b> ${stName(s[0])} <span class="muted">din ${s[3]}</span></div>`).join('')}</div>`;
  $('modal').style.display='block';}
 $('close').onclick=()=>$('modal').style.display='none';
@@ -256,6 +272,72 @@ let deferredPrompt=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$('install').style.display='block';});
 $('install').onclick=async()=>{if(deferredPrompt){deferredPrompt.prompt();deferredPrompt=null;$('install').style.display='none';}};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+// Coach + seat finder
+const COACHMAP=[
+ [/^(HA|AB)/,'Composite coach (1A+2A ya 2A+3A)','composite',0],
+ [/^SE/,'Sleeper (SL)','bay8',80],[/^S/,'Sleeper (SL)','bay8',80],
+ [/^BE/,'AC 3-Tier (3A)','bay8',72],[/^B/,'AC 3-Tier (3A)','bay8',72],
+ [/^M/,'AC 3-Tier Economy (3E)','bay8',83],
+ [/^AE/,'AC 2-Tier (2A)','bay6',54],[/^A/,'AC 2-Tier (2A)','bay6',54],
+ [/^H/,'First AC (1A)','cabin',24],
+ [/^CE/,'AC Chair Car (CC)','cc',78],[/^C/,'AC Chair Car (CC)','cc',78],
+ [/^E/,'Executive Chair Car (EC)','ec',56],
+ [/^D/,'Second Sitting (2S)','2s',108],
+ [/^(GEN|GS|G)/,'General (unreserved)','gen',0]];
+const BERTH8=[['LB','Lower berth','lb'],['MB','Middle berth','mb'],['UB','Upper berth','ub'],['LB','Lower berth','lb'],['MB','Middle berth','mb'],['UB','Upper berth','ub'],['SL','Side Lower berth','slb'],['SU','Side Upper berth','sub']];
+const BERTH6=[['LB','Lower berth','lb'],['UB','Upper berth','ub'],['LB','Lower berth','lb'],['UB','Upper berth','ub'],['SL','Side Lower berth','slb'],['SU','Side Upper berth','sub']];
+function bayDiagram(start,pattern,seat,max){
+ return '<div class="coach" style="margin-top:10px">'+pattern.map((b,i)=>{
+  const n=start+i;if(max&&n>max)return '<div></div>';return `<div class="berth ${b[2]} ${n===seat?'me':''}">${n} ${b[0]}</div>`;}).join('')+'</div>'+
+ '<p class="muted">Peeli outline wali aapki berth hai. Darwaza coach ke dono siron par hota hai.</p>';}
+function rowDiagram(start,labels,seat,max){
+ const cols=labels.length;
+ return `<div class="coach" style="grid-template-columns:repeat(${cols},1fr);margin-top:10px">`+labels.map((b,i)=>{
+  const n=start+i;if(max&&n>max)return '<div></div>';return `<div class="berth ${b[1]} ${n===seat?'me':''}">${n}<br>${b[0]}</div>`;}).join('')+'</div>'+
+ '<p class="muted">Peeli outline wali aapki seat hai. Window/aisle ki taraf train ki direction se ulta bhi ho sakta hai.</p>';}
+function coachZone(seat,max){
+ const r=seat/max;
+ if(r<=0.18)return 'coach ke <b>shuru wale sire</b> ke paas — darwaza aur washroom nazdeek honge';
+ if(r>=0.82)return 'coach ke <b>aakhri sire</b> ke paas — darwaza aur washroom nazdeek honge';
+ if(r>=0.38&&r<=0.62)return 'coach ke <b>beech mein</b> — darwaze se door, aam taur par sabse shaant hissa';
+ return r<0.5?'coach ke <b>shuru wale aadhe hisse</b> mein':'coach ke <b>aakhri aadhe hisse</b> mein';}
+$('findseat').onclick=()=>{
+ const code=$('coachcode').value.trim().toUpperCase().replace(/[\s-]/g,'');
+ const seat=parseInt($('seatno').value,10);
+ const out=$('seatresult');
+ if(!code||!seat||seat<1){out.innerHTML='<div class="seatres">Coach code aur seat number dono daalo, jaise <b>B4</b> aur <b>23</b>.</div>';return;}
+ const hit=COACHMAP.find(c=>c[0].test(code));
+ if(!hit){out.innerHTML='<div class="seatres">Ye coach code pehchana nahi gaya. Ticket par likha code daalo — jaise S7, B4, M2, A1, H1, C3, D5.</div>';return;}
+ const[,cls,kind,max]=hit;
+ let html=`<div class="seatres"><b style="font-size:18px">${code} · Seat ${seat}</b><br>Class: <b>${cls}</b>`;
+ if(kind==='gen'){html+='<br>General coach mein seat number nahi hota — jo jagah mile wahi seat hai. Coach aam taur par train ke dono siron par hota hai.';}
+ else if(kind==='composite'){html+='<br>Ye mila-jula coach hai; seat kis hisse (1A/2A ya 2A/3A) mein hai ye ticket/chart par likha hota hai. Berth type ticket par LB/UB dekh kar confirm karo.';}
+ else if(kind==='cabin'){html+='<br>1A mein band cabin (4 berth) ya coupe (2 berth) hota hai. Cabin letter aur Lower/Upper chart banne par allot hota hai aur ticket par likha aata hai — number se pakka nahi kaha ja sakta. Coach mein attendant se apna cabin puchh lena.';}
+ else if(seat>max){html+=`<br>⚠️ Is class ke coach mein aam taur par zyada se zyada <b>${max}</b> seat/berth hoti hain — ticket par coach code aur number dobara check karo.`;}
+ else if(kind==='bay8'){
+  if(seat>80){html+='<br>Ye 3E coach ke aakhri chhote hisse ki berth hai; berth type ticket par likha hoga (LB/MB/UB). Darwaze ke bilkul paas padegi.';}
+  else{const b=BERTH8[(seat-1)%8],bay=Math.ceil(seat/8);
+   html+=`<br>Berth: <b>${b[1]} (${b[0]})</b> · Bay number <b>${bay}</b><br>Jagah: ${coachZone(seat,max)}.`+
+   ((b[0]==='SL'||b[0]==='SU')?'<br>Side berth gallery (aisle) ke saath wali khidki ki taraf hoti hai.':'<br>Main bay ki berth hai, saamne wali berthon ke saamne.')+
+   bayDiagram((bay-1)*8+1,BERTH8,seat,max);}}
+ else if(kind==='bay6'){const b=BERTH6[(seat-1)%6],bay=Math.ceil(seat/6);
+  html+=`<br>Berth: <b>${b[1]} (${b[0]})</b> · Bay number <b>${bay}</b> (2A mein middle berth nahi hoti)<br>Jagah: ${coachZone(seat,max)}.`+
+  bayDiagram((bay-1)*6+1,BERTH6,seat,max);}
+ else if(kind==='cc'){const labels=[['Window','lb'],['Middle','mb'],['Aisle','ub'],['Aisle','ub'],['Window','lb']];
+  const row=Math.ceil(seat/5),b=labels[(seat-1)%5];
+  html+=`<br>Seat: <b>${b[0]} seat</b> · Row number <b>${row}</b> (3+2 seating)<br>Jagah: ${coachZone(seat,max)}.`+
+  rowDiagram((row-1)*5+1,labels,seat,max);}
+ else if(kind==='ec'){const labels=[['Window','lb'],['Aisle','ub'],['Aisle','ub'],['Window','lb']];
+  const row=Math.ceil(seat/4),b=labels[(seat-1)%4];
+  html+=`<br>Seat: <b>${b[0]} seat</b> · Row number <b>${row}</b> (2+2 seating)<br>Jagah: ${coachZone(seat,max)}.`+
+  rowDiagram((row-1)*4+1,labels,seat,max);}
+ else if(kind==='2s'){const labels=[['Window','lb'],['Middle','mb'],['Aisle','ub'],['Aisle','ub'],['Middle','mb'],['Window','lb']];
+  const row=Math.ceil(seat/6),b=labels[(seat-1)%6];
+  html+=`<br>Seat: <b>${b[0]} seat</b> · Row number <b>${row}</b> (3+3 seating)<br>Jagah: ${coachZone(seat,max)}.`+
+  rowDiagram((row-1)*6+1,labels,seat,max);}
+ html+='<br><span class="muted">Standard layout ke hisab se hai; kuch khaas coach mein fark ho sakta hai — ticket par likha berth type hi final hai.</span></div>';
+ out.innerHTML=html;};
 function tatkal(){const now=new Date();const next=new Date(now);
  const slots=[[10,'AC Tatkal (2A/3A/CC)'],[11,'Sleeper Tatkal (SL)']];
  let msg='';
