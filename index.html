@@ -1,5 +1,6 @@
 <!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Chart Vacancy Finder — Chart banne ke baad khali berth dekho</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b5cad"><link rel="icon" href="icon.svg">
 <meta name="description" content="Train chart kab banega jaano, ek tap mein IRCTC par khali berth dekho aur ticket book karo.">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#eef4ff;color:#14213d}
@@ -46,7 +47,11 @@ h2{margin:4px 0 10px}.muted{color:#5a6b8c;font-size:14px}.row{display:flex;gap:8
 </div>
 <div class="grid"><div><label>Yatra ki tareekh</label><input type="date" id="date"></div>
 <div><label>Ya train number se dhundho</label><input id="tnum" placeholder="Jaise 12951" inputmode="numeric"></div></div>
+<div class="chips" id="datechips"></div>
 <button class="btn yellow" id="search">🔍 Trains dekho</button>
+<div class="row" style="margin-top:8px"><button class="btn blue" id="swap">⇅ Ulta route (return)</button>
+<button class="btn wa" id="shareroute">🔗 Ye route share karo</button>
+<button class="btn blue" id="install" style="display:none">📱 App jaisa install karo</button></div>
 <div class="chips" id="popular"></div>
 <div class="chips" id="saved"></div>
 <p class="muted" id="loadmsg">Train data load ho raha hai…</p></div>
@@ -63,6 +68,10 @@ h2{margin:4px 0 10px}.muted{color:#5a6b8c;font-size:14px}.row{display:flex;gap:8
 
 <div class="card"><h2>📚 Class code guide</h2><p><b>SL</b> Sleeper · <b>3A</b> Third AC · <b>2A</b> Second AC · <b>1A</b> First AC · <b>CC</b> Chair Car · <b>FC</b> First Class</p>
 <h2>WL aur Vikalp kya hai?</h2><p><b>WL (Waiting List)</b> matlab seat pakki nahi, chart banne par confirm ho sakti hai. <b>Vikalp</b> IRCTC ka option hai jisme seat na mile to dusri train mein confirm seat mil sakti hai — booking ke time IRCTC par chun sakte ho.</p>
+<h2>Quota guide</h2><p><b>GN</b> General · <b>TQ</b> Tatkal · <b>PT</b> Premium Tatkal · <b>LD</b> Ladies · <b>SS</b> Senior Citizen. Chart ke baad khali berth aam taur par General/current booking mein milti hai.</p>
+<h2>Current booking kaise karein?</h2><p>1) Chart banne ke baad yahan train chuno. 2) "IRCTC par khali berth dekho" se berth confirm karo. 3) "IRCTC par ticket book karo" se current booking mein ticket lo, ya station counter/TTE se lo. 4) Bina ticket berth par mat baitho.</p>
+<h2>TTE se berth kaise maangein?</h2><p>Valid ticket (general/2S bhi chalega) lekar TTE ko coach aur berth number batao jo chart mein khali dikha. Fark ka kiraya aur charge TTE ko dekar receipt zaroor lo.</p>
+<h2>Cancellation / refund</h2><p>Chart banne se pehle cancel karne par samay ke hisab se katauti hoti hai; chart ke baad aam taur par refund nahi milta (TDR ke khaas case alag hain). Pakki jaankari IRCTC par dekho.</p>
 <h2>Guide</h2><p>Pehla chart train ke origin se nikalne ke lagbhag 10 ghante pehle (ya pichhli raat 8 baje) banta hai, final chart 30 minute pehle. Chart banne ke baad khali berth IRCTC par current booking mein ya TTE se mil sakti hai. Bina ticket/permission ke khali berth par mat baitho — pehle TTE se puchho.</p></div>
 
 <div class="note">⚠️ <b>Sach note:</b> Train timing free open data (DataMeet, CC0) se hai, purani ho sakti hai aur running days nahi diye gaye — yatra se pehle IRCTC par confirm karo. Khali berth aur booking hamesha IRCTC par hi hogi; ye site sirf raasta dikhati hai.</div>
@@ -132,7 +141,7 @@ function findTrains(f,t){
    out.push({num,dep,arr,dur,boardDay:stops[a][3],arrDay:stops[b][3],a,b});}}
  return out.sort((x,y)=>x.dep-y.dep);}
 
-let sortMode='dep',timeFilter='all',hideGone=false;
+let sortMode='dep',timeFilter='all',hideGone=false,classFilter='all';
 function search(){
  if(!D)return;
  const tn=$('tnum').value.trim();
@@ -149,6 +158,7 @@ function render(){
  let list=[...lastResults];
  if(hideGone&&today)list=list.filter(x=>x.dep>=nowM);
  if(timeFilter!=='all'){const[a,b]=timeFilter.split('-').map(Number);list=list.filter(x=>x.dep>=a*60&&x.dep<b*60);}
+ if(classFilter!=='all')list=list.filter(x=>(D.trains[x.num][5]||[]).includes(classFilter));
  if(sortMode==='dur')list.sort((x,y)=>x.dur-y.dur);else list.sort((x,y)=>x.dep-y.dep);
  const ready=list.filter(x=>statusText(chartTimes(x.num,x.boardDay))[1]).length;
  const fastest=list.length?[...list].sort((x,y)=>x.dur-y.dur)[0]:null;
@@ -160,8 +170,9 @@ function render(){
   <button class="chip ${sortMode==='dur'?'on':''}" onclick="sortMode='dur';render()">Sabse tez pehle</button>
   ${[['all','Saara din'],['0-6','Raat'],['6-12','Subah'],['12-18','Dopahar'],['18-24','Shaam']].map(f=>`<button class="chip ${timeFilter===f[0]?'on':''}" onclick="timeFilter='${f[0]}';render()">${f[1]}</button>`).join('')}
   <button class="chip ${hideGone?'on':''}" onclick="hideGone=!hideGone;render()">Nikal chuki chhupao</button>
-  <button class="chip" onclick="saveRoute()">⭐ Route save karo</button></div>`;
- if(!list.length)h+='<div class="card">Is route par seedhi train nahi mili. Neeche break journey dekho.</div>';
+  <button class="chip" onclick="saveRoute()">⭐ Route save karo</button></div>
+ <div class="chips">${['all','SL','3A','2A','1A','CC'].map(c=>`<button class="chip ${classFilter===c?'on':''}" onclick="classFilter='${c}';render()">${c==='all'?'Saari class':c}</button>`).join('')}</div>`;
+ if(!list.length)h+='<div class="card">Is route/filter par train nahi mili. Class filter hatao, tareekh badlo, paas ke bade station se try karo, ya neeche break journey dekho.</div>';
  h+=list.map(x=>{const t=D.trains[x.num],[txt,ok]=statusText(chartTimes(x.num,x.boardDay));
   return`<div class="train ${ok?'ready':''} ${next&&x.num===next.num?'next':''}" onclick="openDetail('${x.num}',${x.boardDay})">
    <span class="tnum">${x.num}</span> <b>${t[0]}</b> ${next&&x.num===next.num?'⭐ Agli train':''}<br>
@@ -205,6 +216,8 @@ function openDetail(num,boardDay){
   <button class="copy" onclick="navigator.clipboard.writeText('${fromCode||t[1]}');this.textContent='Copy ho gaya ✓'">Boarding: ${fromCode||t[1]} 📋</button></div>
  <a class="btn green" target="_blank" rel="noopener" href="https://www.irctc.co.in/online-charts/">🟢 IRCTC par khali berth dekho</a><br>
  <a class="btn blue" target="_blank" rel="noopener" href="https://www.irctc.co.in/nget/train-search">🎫 IRCTC par ticket book karo</a><br>
+ <div class="row"><a class="btn yellow" target="_blank" rel="noopener" href="https://www.indianrail.gov.in/enquiry/FARE/FareEnquiry.html?locale=en">💰 Kiraya (fare) dekho</a>
+ <a class="btn yellow" target="_blank" rel="noopener" href="https://www.indianrail.gov.in/enquiry/SEAT/SeatAvailability.html?locale=en">🪑 Seat availability</a></div><br>
  <div class="row"><button class="btn wa" onclick="shareWA('${num}')">WhatsApp par bhejo</button>
  <button class="btn yellow" onclick="reminder('${num}',${c.first.getTime()})">🔔 Chart reminder</button>
  <a class="btn blue" target="_blank" rel="noopener" href="https://enquiry.indianrail.gov.in/mntes/">📍 Live train</a></div>
@@ -219,6 +232,30 @@ function reminder(num,ts){const d=new Date(ts),f=x=>x.toISOString().replace(/[-:
  const ics=`BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nDTSTART:${f(d)}\nDTEND:${f(new Date(ts+30*60e3))}\nSUMMARY:Train ${num} ka chart banega — khali berth dekho\nDESCRIPTION:https://www.irctc.co.in/online-charts/\nEND:VEVENT\nEND:VCALENDAR`;
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));
  a.download='chart-reminder-'+num+'.ics';a.click();}
+
+// Date quick chips
+[['Aaj',0],['Kal',1],['Parso',2]].forEach(([label,add])=>{
+ const b=document.createElement('button');b.className='chip';b.textContent='📅 '+label;
+ b.onclick=()=>{const d=new Date();d.setDate(d.getDate()+add);
+  $('date').value=d.toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'});
+  if(fromCode&&toCode)search();};
+ $('datechips').appendChild(b);});
+$('swap').onclick=()=>{if(!fromCode||!toCode){alert('Pehle route chuno.');return;}setRoute(toCode,fromCode);};
+$('shareroute').onclick=async()=>{
+ if(!fromCode||!toCode){alert('Pehle route chuno.');return;}
+ const url=location.origin+location.pathname+'?from='+fromCode+'&to='+toCode+'&date='+$('date').value;
+ if(navigator.share){try{await navigator.share({title:'Chart Vacancy Finder',url});return;}catch(e){}}
+ await navigator.clipboard.writeText(url);alert('Route link copy ho gaya:\n'+url);};
+// URL params se route kholo (share link)
+const _init=init;init=function(){_init();
+ const q=new URLSearchParams(location.search);
+ if(q.get('date'))$('date').value=q.get('date');
+ if(q.get('from')&&q.get('to'))setRoute(q.get('from').toUpperCase(),q.get('to').toUpperCase());};
+// PWA install + offline cache
+let deferredPrompt=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$('install').style.display='block';});
+$('install').onclick=async()=>{if(deferredPrompt){deferredPrompt.prompt();deferredPrompt=null;$('install').style.display='none';}};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 function tatkal(){const now=new Date();const next=new Date(now);
  const slots=[[10,'AC Tatkal (2A/3A/CC)'],[11,'Sleeper Tatkal (SL)']];
  let msg='';
