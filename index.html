@@ -1,7 +1,16 @@
 <!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Chart Vacancy Finder — Chart banne ke baad khali berth dekho</title>
-<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#F5F4F1"><link rel="icon" href="icon.svg">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#07182e"><link rel="icon" href="icon.svg">
 <meta name="description" content="Train chart kab banega jaano, ek tap mein IRCTC par khali berth dekho aur ticket book karo.">
+<meta name="keywords" content="chart vacancy, khali berth, train chart time, waiting list chance, IRCTC chart, tatkal timer, coach seat position">
+<meta name="robots" content="index,follow"><link rel="canonical" href="https://anubhav1211.github.io/chart-vacancy/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Chart Vacancy Finder">
+<meta property="og:title" content="Chart Vacancy Finder — Chart banne ke baad khali berth dekho">
+<meta property="og:description" content="Chart Alarm + Berth Chance, train search, coach-seat position aur TTE berth guide — sab ek jagah, Hindi mein.">
+<meta property="og:url" content="https://anubhav1211.github.io/chart-vacancy/">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="Chart Vacancy Finder">
+<meta name="twitter:description" content="Chart kab banega, berth ka chance kitna — ek tap mein jaano.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Chart Vacancy Finder","url":"https://anubhav1211.github.io/chart-vacancy/","applicationCategory":"TravelApplication","operatingSystem":"Any","inLanguage":"hi","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"description":"Train chart timing, waiting-list berth chance, coach-seat position aur khali berth guide Hindi mein."}</script>
 <style>
 :root{--bg:#F5F4F1;--ink:#191c22;--mut:#7a7f8a;--line:#eceae5;--org1:#FF7A1A;--org2:#FFA53A;--dark:#14171C;--grn:#0a9d58}
 *{box-sizing:border-box}html,body{overflow-x:clip;max-width:100%}html{scroll-behavior:smooth}
@@ -154,10 +163,125 @@ details.gacc summary::after{content:'＋';color:var(--mut);font-weight:900}
 details.gacc[open] summary::after{content:'－'}
 details.gacc p{margin:2px 0 14px;line-height:1.55}
 @media(max-width:420px){.card{padding:18px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+/* ===== Futuristic theme: deep blue + grey + neon cyan (sorted bento waisa hi) ===== */
+:root{--bg:#eef2f8;--ink:#0c1a2b;--mut:#5b6b80;--line:#dbe4f0;--org1:#0b5cad;--org2:#00c2ff;--dark:#07182e;--grn:#0a9d58;--neon:#00e5c7;--glass:#ffffffd9}
+body{background:radial-gradient(900px 420px at 85% -80px,#bfe3ff66,transparent 60%),radial-gradient(700px 380px at -10% 240px,#c9fff266,transparent 55%),var(--bg)}
+.tile,.card,.services,.train,.stat,.note{box-shadow:0 6px 22px #0b3a6620}
+.tile{transition:transform .18s ease,box-shadow .18s ease}
+.tile:hover{transform:translateY(-3px);box-shadow:0 14px 30px #0b3a6630}
+.tile:active{transform:scale(.98)}
+.tile.hero-tile{background:linear-gradient(150deg,#0b5cad,#0077e6 55%,#00c2ff)}
+.tile.hero-tile::after{content:'';position:absolute;inset:auto -30px -46px auto;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,#00e5c755,transparent 70%)}
+.tile.white{background:var(--glass);backdrop-filter:blur(6px)}
+.tile .ic{background:#e3eefb}.tile .arr{background:#e3eefb;color:#0b5cad}
+.tile.dark{background:linear-gradient(150deg,#07182e,#0d2c4f)}
+.livepill i{animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #2ecc7188}70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.card.hero{background:linear-gradient(160deg,#0b5cad,#0077e6 55%,#00a8e8)}
+.card.darkcard{background:linear-gradient(150deg,#07182e,#0d2c4f)}
+.btn{transition:transform .15s ease,filter .15s ease}
+.btn:hover{filter:brightness(1.07)}.btn:active{transform:scale(.975)}
+.yellow{background:linear-gradient(135deg,#0b5cad,#00a8e8)}
+.card.hero .yellow{background:var(--dark)}
+.chip{transition:all .15s ease}.chip:hover{background:#d8e8fa}.chip.on{background:#0b5cad}
+.svc .cir{background:#e3eefb;transition:transform .15s ease,background .15s ease}
+.svc:hover .cir{transform:translateY(-2px);background:#cfe6ff}
+.svc:active .cir{background:#bfe0ff}
+.pillnav{background:#07182ef2;box-shadow:0 12px 32px #07182e66}
+.pillnav a.on{background:linear-gradient(135deg,#0b5cad,#00c2ff);color:#fff}
+input,select{border-color:var(--line);transition:border-color .15s ease,box-shadow .15s ease}
+input:focus,select:focus{outline:none;border-color:#00a8e8;box-shadow:0 0 0 3px #00c2ff33}
+:focus-visible{outline:3px solid #00a8e8;outline-offset:2px}
+.train.next{outline-color:#00a8e8}.badge{background:#0b5cad}.ready .badge{background:var(--grn)}
+.countdown{color:#0077e6}.meter div{background:linear-gradient(90deg,#0b5cad,#00c2ff,var(--neon))}
+.stepno{background:#0b5cad}.tile.on{outline-color:#0b5cad}
+.tile.hero-tile.on{box-shadow:0 0 0 5px #00c2ff66}
+details.gacc summary::after{color:#0b5cad}
+/* Top navigation bar */
+.topbar{position:sticky;top:0;z-index:35;background:#07182ef0;backdrop-filter:blur(8px);color:#fff}
+.topbar .in{max-width:920px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:14px}
+.topbar .brand{font-weight:900;font-size:16px;white-space:nowrap}
+.topbar nav{margin-left:auto;display:flex;gap:4px;overflow-x:auto}
+.topbar nav a{color:#cfe2f5;text-decoration:none;font-size:13px;font-weight:700;padding:9px 11px;border-radius:999px;white-space:nowrap;min-height:38px;display:flex;align-items:center}
+.topbar nav a:hover{background:#ffffff22;color:#fff}
+@media(max-width:560px){.topbar .brand{font-size:14px}.topbar nav a{padding:8px 8px;font-size:12px}}
+/* Hero: animated train + prominent search */
+.hero-banner{position:relative;overflow:hidden;border-radius:24px;margin:12px 0 2px;padding:20px 18px 16px;color:#fff;background:linear-gradient(140deg,#07182e,#0b3a66 55%,#0b5cad);box-shadow:0 14px 34px #0b3a6640}
+.hero-banner h1{margin:0;font-size:27px;letter-spacing:-.4px;line-height:1.15}
+.hero-banner h1 .neon{color:var(--neon)}
+.hero-banner p{margin:6px 0 14px;color:#cfe2f5;font-size:14px;max-width:520px}
+.hero-search{display:flex;gap:8px;position:relative;z-index:2}
+.hero-search input{flex:1;min-width:0;margin:0;border:0;border-radius:999px;padding:15px 18px;font-size:16px;min-height:54px}
+.hero-search button{border:0;border-radius:999px;padding:0 22px;font-size:16px;font-weight:900;color:#04263f;background:linear-gradient(135deg,var(--neon),#00c2ff);cursor:pointer;min-height:54px;transition:transform .15s ease}
+.hero-search button:active{transform:scale(.96)}
+.track{position:relative;height:34px;margin-top:14px}
+.track::before{content:'';position:absolute;left:0;right:0;bottom:6px;height:3px;background:repeating-linear-gradient(90deg,#ffffff55 0 14px,transparent 14px 26px);border-radius:3px}
+.track .train-anim{position:absolute;bottom:8px;left:-70px;font-size:26px;animation:trainmove 9s linear infinite;filter:drop-shadow(0 4px 8px #0007)}
+@keyframes trainmove{0%{left:-70px}100%{left:calc(100% + 10px)}}
+.hero-stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;position:relative;z-index:2}
+.hero-stats span{background:#ffffff1c;border:1px solid #ffffff2e;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:800;color:#e6f3ff}
+/* Side quick-access panel (desktop) */
+.sidepanel{display:none}
+@media(min-width:1180px){
+  body{padding-left:196px}
+  .sidepanel{display:flex;flex-direction:column;gap:4px;position:fixed;left:14px;top:84px;width:168px;background:var(--glass);backdrop-filter:blur(8px);border-radius:20px;padding:12px;box-shadow:0 10px 28px #0b3a6626;z-index:34}
+  .sidepanel b{font-size:12px;letter-spacing:.6px;color:var(--mut);margin:2px 6px 6px}
+  .sidepanel a{color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;padding:11px 12px;border-radius:13px;min-height:44px;display:flex;align-items:center;gap:8px}
+  .sidepanel a:hover{background:#e3eefb}
+}
+/* Personalised suggestions */
+.foryou{display:none;margin:12px 0 0;background:linear-gradient(135deg,#e8f6ff,#eafff8);border:1.5px solid #bfe3ff;border-radius:20px;padding:14px 16px}
+.foryou.show{display:block}.foryou b{font-size:15px}
+/* Progress steps (Chart Alarm form) */
+.steps{display:flex;gap:6px;margin:12px 0 4px}
+.steps span{flex:1;height:6px;border-radius:99px;background:#ffffff44;transition:background .3s ease}
+.steps span.done{background:var(--neon)}
+.steplabel{font-size:12px;font-weight:800;opacity:.92;margin:0 0 8px}
+/* Share row */
+.sharerow{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 2px}
+.sharerow a,.sharerow button{flex:1;min-width:104px;text-align:center;text-decoration:none;font-weight:800;font-size:14px;padding:13px 8px;border-radius:14px;border:0;cursor:pointer;min-height:48px;color:#fff}
+.share-wa{background:#25d366;color:#063!important}.share-x{background:#0c1a2b}.share-fb{background:#1877f2}.share-copy{background:#e3eefb;color:#0b3a66!important}
+/* Feedback stars */
+.stars{display:flex;gap:6px;margin:6px 0 10px}
+.stars button{font-size:30px;background:none;border:0;cursor:pointer;padding:4px;min-width:48px;min-height:48px;color:#c3cede;transition:transform .12s ease,color .12s ease}
+.stars button.on{color:#ffb400}.stars button:active{transform:scale(1.2)}
+textarea{display:block;width:100%;max-width:100%;padding:13px;border:1.5px solid var(--line);border-radius:14px;font-size:16px;font-family:inherit;margin:4px 0 10px;background:#fff;color:var(--ink)}
+/* FAQ chat assistant */
+.fab{position:fixed;right:14px;bottom:86px;z-index:36;border:0;border-radius:999px;padding:14px 18px;font-size:15px;font-weight:900;color:#04263f;background:linear-gradient(135deg,var(--neon),#00c2ff);box-shadow:0 12px 28px #0077e655;cursor:pointer;min-height:52px;transition:transform .15s ease}
+.fab:active{transform:scale(.95)}
+.chatbox{position:fixed;right:12px;bottom:148px;z-index:37;width:min(360px,calc(100% - 24px));max-height:min(520px,72vh);display:none;flex-direction:column;background:#fff;border-radius:22px;box-shadow:0 22px 50px #07182e55;overflow:hidden}
+.chatbox.open{display:flex;animation:panelin .22s ease}
+.chatbox .chead{background:linear-gradient(135deg,#07182e,#0b5cad);color:#fff;padding:14px 16px;font-weight:900;display:flex;align-items:center;gap:8px}
+.chatbox .chead button{margin-left:auto;border:0;background:#ffffff2e;color:#fff;border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:15px}
+.chatlog{overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:9px;background:#f2f7fd}
+.msg{max-width:86%;padding:10px 13px;border-radius:16px;font-size:14.5px;line-height:1.45}
+.msg.bot{background:#fff;align-self:flex-start;border-bottom-left-radius:5px;box-shadow:0 2px 8px #0b3a6614}
+.msg.me{background:linear-gradient(135deg,#0b5cad,#00a8e8);color:#fff;align-self:flex-end;border-bottom-right-radius:5px}
+.msg a{color:#0b5cad;font-weight:800}
+.quickqs{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;background:#f2f7fd;border-top:1px solid var(--line)}
+.quickqs button{border:1.5px solid #bfe3ff;background:#fff;color:#0b3a66;border-radius:999px;padding:9px 12px;font-weight:700;font-size:13px;cursor:pointer;min-height:40px}
+.chatform{display:flex;gap:8px;padding:10px;background:#fff;border-top:1px solid var(--line)}
+.chatform input{flex:1;min-width:0;margin:0;border-radius:999px;padding:12px 16px;min-height:48px}
+.chatform button{border:0;border-radius:999px;padding:0 18px;font-weight:900;color:#fff;background:#0b5cad;cursor:pointer;min-height:48px}
+@media(prefers-reduced-motion:reduce){.track .train-anim,.livepill i{animation:none}*{transition:none!important}}
 </style></head><body>
-<header><h1>🚂 Chart Vacancy Finder</h1><p>Chart banne ke baad khali berth dekho, ek tap mein IRCTC par book karo</p></header>
+<div class="topbar"><div class="in"><span class="brand">🚂 Chart Vacancy</span>
+<nav aria-label="Mukhya menu"><a href="#chartalarm">🔔 Alarm</a><a href="#trainsearch">Train</a><a href="#seatfinder">Seat</a><a href="#tteguide">TTE</a><a href="#services">Services</a><a href="#guidecard">Guide</a></nav></div></div>
+<aside class="sidepanel" aria-label="Quick access"><b>QUICK ACCESS</b>
+<a href="#chartalarm">🔔 Chart Alarm</a><a href="#trainsearch">🚂 Train dhundho</a><a href="#tatkalcard">⏰ Tatkal timer</a><a href="#seatfinder">🪑 Coach-seat</a><a href="#tteguide">🎫 TTE card</a><a href="#services">🧭 Aur services</a><a href="#guidecard">📚 Guide</a><a href="#feedback">💬 Feedback</a></aside>
 <div class="wrap">
+<section class="hero-banner" aria-label="Chart Vacancy Finder parichay">
+<h1>Chart ban gaya?<br><span class="neon">Khali berth</span> abhi dekho</h1>
+<p>Waiting list ka chance, chart ka exact time aur coach-seat ki jagah — sab Hindi mein, ek tap mein.</p>
+<form class="hero-search" id="heroSearch" role="search">
+<label class="sr-only" for="heroQ" style="position:absolute;left:-9999px">Train number ya station khojo</label>
+<input id="heroQ" placeholder="Train number (12951) ya station likho…" autocomplete="off">
+<button type="submit" aria-label="Khojo">Khojo →</button></form>
+<div class="hero-stats"><span>⏰ <span id="heroTatkal">Tatkal: AC 10 baje · Sleeper 11 baje</span></span><span>🔔 Chart Alarm</span><span>🪑 Coach-seat map</span></div>
+<div class="track" aria-hidden="true"><span class="train-anim">🚄</span></div>
+</section>
+<div class="foryou" id="foryou" aria-live="polite"></div>
 <div class="bento">
 <a class="tile hero-tile" href="#chartalarm"><span class="ic">🔔</span><span class="arr">↗</span>
 <span class="tt">Chart Alarm +<br>Berth Chance</span><span class="ts">WL number daalo — chart kab banega aur berth ka chance, ek tap mein</span></a>
@@ -175,6 +299,8 @@ details.gacc p{margin:2px 0 14px;line-height:1.55}
 <div class="card hero panel" id="chartalarm"><span class="tag">⭐ SABSE KHAS FEATURE</span>
 <h2>🔔 Chart Alarm + Berth Chance</h2>
 <p class="muted">Waiting list mein atke ho? Train number, tareekh aur apna WL number daalo — hum batayenge <b>chart kab banega</b>, <b>berth milne ka chance</b> kitna hai, aur chart bante hi khali berth dekhne ke liye <b>alarm</b> laga denge.</p>
+<div class="steps" id="alarmSteps" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+<p class="steplabel" id="alarmStepLabel">Step 1/4 · Train number daalo</p>
 <div class="alarmgrid">
 <div><label for="alarmTrain">Train number</label><input id="alarmTrain" placeholder="Jaise 12951" inputmode="numeric" autocomplete="off" maxlength="8"></div>
 <div><label for="alarmDate">Yatra ki tareekh</label><input type="date" id="alarmDate"></div>
@@ -252,7 +378,21 @@ details.gacc p{margin:2px 0 14px;line-height:1.55}
 <p><b>RAC</b> matlab baithne ki jagah pakki, sone ki berth chart/TTE se mil sakti hai. <b>WL</b> ticket chart ke baad confirm na ho to IRCTC e-ticket apne aap cancel/refund ho jata hai aur us par yatra nahi kar sakte — counter ticket ho to TTE se puchh kar hi chadho. <b>Current booking</b> chart banne ke baad IRCTC, station counter ya TTE se hoti hai, train nikalne tak.</p>
 <p class="muted">Ye aam jaankari hai; asal niyam aur kiraya railway/IRCTC ke hisab se hoga. Bina ticket ya bina TTE ki ijazat khali berth par mat baitho.</p></div>
 
-</div><div class="services panel" id="services"><h2>Aur services</h2><div class="svcgrid"><a class="svc" target="_blank" rel="noopener" href="https://www.indianrail.gov.in/enquiry/PNR/PnrEnquiry.html?locale=en"><span class="cir">🎫</span><span>PNR status</span></a><a class="svc" target="_blank" rel="noopener" href="https://enquiry.indianrail.gov.in/mntes/"><span class="cir">📍</span><span>Live train</span></a><a class="svc" href="#tatkalcard"><span class="cir">⏰</span><span>Tatkal</span></a><a class="svc" href="#seatfinder"><span class="cir">🪑</span><span>Seat finder</span></a><a class="svc" href="#tteguide"><span class="cir">🧑‍✈️</span><span>TTE card</span></a><a class="svc" href="#guidecard"><span class="cir">📚</span><span>Guide</span></a><a class="svc" target="_blank" rel="noopener" href="https://www.irctc.co.in/online-charts/"><span class="cir">🟢</span><span>Khali berth</span></a><a class="svc" target="_blank" rel="noopener" href="https://www.irctc.co.in/nget/train-search"><span class="cir">🎟️</span><span>Book karo</span></a></div></div><div class="card panel" id="guidecard"><h2>📚 Guide</h2><h3>Class code</h3><p><b>SL</b> Sleeper · <b>3A</b> Third AC · <b>2A</b> Second AC · <b>1A</b> First AC · <b>CC</b> Chair Car · <b>FC</b> First Class</p>
+</div><div class="services panel" id="services"><h2>Aur services</h2><div class="svcgrid"><a class="svc" target="_blank" rel="noopener" href="https://www.indianrail.gov.in/enquiry/PNR/PnrEnquiry.html?locale=en"><span class="cir">🎫</span><span>PNR status</span></a><a class="svc" target="_blank" rel="noopener" href="https://enquiry.indianrail.gov.in/mntes/"><span class="cir">📍</span><span>Live train</span></a><a class="svc" href="#tatkalcard"><span class="cir">⏰</span><span>Tatkal</span></a><a class="svc" href="#seatfinder"><span class="cir">🪑</span><span>Seat finder</span></a><a class="svc" href="#tteguide"><span class="cir">🧑‍✈️</span><span>TTE card</span></a><a class="svc" href="#guidecard"><span class="cir">📚</span><span>Guide</span></a><a class="svc" target="_blank" rel="noopener" href="https://www.irctc.co.in/online-charts/"><span class="cir">🟢</span><span>Khali berth</span></a><a class="svc" target="_blank" rel="noopener" href="https://www.irctc.co.in/nget/train-search"><span class="cir">🎟️</span><span>Book karo</span></a><a class="svc" href="#feedback"><span class="cir">💬</span><span>Feedback</span></a><button class="svc" type="button" onclick="openChat()"><span class="cir">🤖</span><span>Sahayak</span></button></div>
+<div class="sharerow" aria-label="Website share karo">
+<a class="share-wa" target="_blank" rel="noopener" href="https://wa.me/?text=Chart%20banne%20ke%20baad%20khali%20berth%20dekho%20%F0%9F%9A%82%20https%3A%2F%2Ftinyurl.com%2Fchartvacancy">💬 WhatsApp</a>
+<a class="share-x" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=Chart%20Vacancy%20Finder%20%E2%80%94%20chart%20kab%20banega%2C%20berth%20ka%20chance%20kitna&url=https%3A%2F%2Ftinyurl.com%2Fchartvacancy">𝕏 Post karo</a>
+<a class="share-fb" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ftinyurl.com%2Fchartvacancy">f Share</a>
+<button class="share-copy" type="button" id="copySiteLink">🔗 Link copy</button></div></div>
+<div class="card panel" id="feedback"><h2>💬 Aapka feedback</h2>
+<p class="muted">Website kaisi lagi? Rating do aur sujhav likho. Ye yahin aapke phone mein save hoga — bhejna ho to WhatsApp button dabao, koi nakli submit nahi.</p>
+<div class="stars" id="fbStars" role="radiogroup" aria-label="Rating chuno">
+<button type="button" data-v="1" aria-label="1 star">★</button><button type="button" data-v="2" aria-label="2 star">★</button><button type="button" data-v="3" aria-label="3 star">★</button><button type="button" data-v="4" aria-label="4 star">★</button><button type="button" data-v="5" aria-label="5 star">★</button></div>
+<label for="fbText">Sujhav / samasya</label>
+<textarea id="fbText" rows="3" placeholder="Jaise: Karnal se Delhi ki trains aur saaf dikhao…"></textarea>
+<div class="row"><button class="btn blue" id="fbSave" type="button">💾 Phone mein save karo</button>
+<button class="btn wa" id="fbWhats" type="button">💬 WhatsApp par bhejo</button></div>
+<p class="muted" id="fbMsg" aria-live="polite"></p></div><div class="card panel" id="guidecard"><h2>📚 Guide</h2><h3>Class code</h3><p><b>SL</b> Sleeper · <b>3A</b> Third AC · <b>2A</b> Second AC · <b>1A</b> First AC · <b>CC</b> Chair Car · <b>FC</b> First Class</p>
 <h2>WL aur Vikalp kya hai?</h2><p><b>WL (Waiting List)</b> matlab seat pakki nahi, chart banne par confirm ho sakti hai. <b>Vikalp</b> IRCTC ka option hai jisme seat na mile to dusri train mein confirm seat mil sakti hai — booking ke time IRCTC par chun sakte ho.</p>
 <h2>Quota guide</h2><p><b>GN</b> General · <b>TQ</b> Tatkal · <b>PT</b> Premium Tatkal · <b>LD</b> Ladies · <b>SS</b> Senior Citizen. Chart ke baad khali berth aam taur par General/current booking mein milti hai.</p>
 <h2>Current booking kaise karein?</h2><p>1) Chart banne ke baad yahan train chuno. 2) "IRCTC par khali berth dekho" se berth confirm karo. 3) "IRCTC par ticket book karo" se current booking mein ticket lo, ya station counter/TTE se lo. 4) Bina ticket berth par mat baitho.</p>
@@ -268,8 +408,8 @@ details.gacc p{margin:2px 0 14px;line-height:1.55}
 </nav>
 <script>
 /* Declutter: tile dabao -> sirf wahi section khule, baaki band */
-var PANELS=['chartalarm','trainsearch','tatkalcard','seatfinder','tteguide','services','guidecard'];
-var NAVMAP={chartalarm:0,trainsearch:1,seatfinder:2,services:3,tteguide:3,guidecard:3,tatkalcard:3};
+var PANELS=['chartalarm','trainsearch','tatkalcard','seatfinder','tteguide','services','guidecard','feedback'];
+var NAVMAP={chartalarm:0,trainsearch:1,seatfinder:2,services:3,tteguide:3,guidecard:3,tatkalcard:3,feedback:3};
 function openPanel(id,scroll){
   PANELS.forEach(function(p){var el=document.getElementById(p);if(el)el.classList.toggle('open',p===id);});
   document.querySelectorAll('.tile').forEach(function(t){t.classList.toggle('on',t.getAttribute('href')==='#'+id);});
@@ -933,4 +1073,116 @@ if(t<now)t.setDate(t.getDate()+1);if(!best||t<best.t)best={t:t,name:slots[i][1]}
 var d=best.t-now,el=document.getElementById('tatkalmini');
 if(el)el.textContent=best.name+' Tatkal '+Math.floor(d/3600e3)+'h '+Math.floor(d%3600e3/60e3)+'m mein khulega';}
 tatkalMini();setInterval(tatkalMini,60000);
-</script></body></html>
+</script>
+<button class="fab" id="chatFab" type="button" onclick="openChat()" aria-haspopup="dialog">🤖 Sahayak</button>
+<div class="chatbox" id="chatbox" role="dialog" aria-label="Sahayak chat">
+<div class="chead">🤖 Chart Sahayak <button type="button" onclick="closeChat()" aria-label="Chat band karo">✕</button></div>
+<div class="chatlog" id="chatlog" aria-live="polite"></div>
+<div class="quickqs" id="quickqs"></div>
+<form class="chatform" id="chatForm"><input id="chatInput" placeholder="Sawal likho… jaise chart kab banega" autocomplete="off" aria-label="Apna sawal likho"><button type="submit">Bhejo</button></form>
+</div>
+<script>
+/* ===== Hero search: train number ya station ===== */
+document.getElementById('heroSearch').addEventListener('submit',function(e){
+  e.preventDefault();var q=document.getElementById('heroQ').value.trim();
+  openPanel('trainsearch');
+  if(/^\d{4,5}$/.test(q)){var t=document.getElementById('tnum');t.value=q;
+    setTimeout(function(){document.getElementById('search').click();},60);}
+  else if(q){var f=document.getElementById('from');f.value=q;
+    f.dispatchEvent(new Event('input',{bubbles:true}));f.focus();}
+});
+/* Tatkal countdown hero mein bhi (tatkalmini se sync) */
+setInterval(function(){var a=document.getElementById('tatkalmini'),b=document.getElementById('heroTatkal');
+  if(a&&b&&a.textContent)b.textContent='Tatkal · '+a.textContent;},2000);
+/* ===== Personalisation: pichhli search / saved route / alarm se sujhav ===== */
+(function(){
+  try{
+    var box=document.getElementById('foryou');var bits=[];
+    var recent=JSON.parse(localStorage.getItem('cv-recent')||'[]');
+    var saved=JSON.parse(localStorage.getItem('cv-saved')||'[]');
+    var alarms=JSON.parse(localStorage.getItem('cv-alarms')||'[]');
+    if(alarms.length)bits.push('🔔 Aapka chart alarm laga hai — <a href="#chartalarm"><b>countdown dekho</b></a>');
+    var route=(saved[0]||recent[0]);
+    if(route){var label=typeof route==='string'?route:(route.from&&route.to?route.from+' → '+route.to:'');
+      if(label)bits.push('🚂 Pichhla route <b>'+label+'</b> — <a href="#trainsearch"><b>phir se trains dekho</b></a>');}
+    if(bits.length){box.innerHTML='<b>✨ Aapke liye</b><br>'+bits.join('<br>');box.classList.add('show');}
+  }catch(e){}
+})();
+/* ===== Chart Alarm form progress ===== */
+(function(){
+  var fields=['alarmTrain','alarmDate','alarmWL','alarmClass'];
+  var labels=['Step 1/4 · Train number daalo','Step 2/4 · Yatra ki tareekh chuno','Step 3/4 · Waiting list number daalo','Step 4/4 · Class chuno, phir button dabao','✅ Sab bhar gaya — ab chance dekho'];
+  function upd(){
+    var done=fields.map(function(id){var el=document.getElementById(id);return el&&el.value.trim()!=='';});
+    var bars=document.querySelectorAll('#alarmSteps span');
+    bars.forEach(function(b,i){b.classList.toggle('done',!!done[i]);});
+    var next=done.indexOf(false);
+    document.getElementById('alarmStepLabel').textContent=labels[next===-1?4:next];
+  }
+  fields.forEach(function(id){var el=document.getElementById(id);
+    if(el){el.addEventListener('input',upd);el.addEventListener('change',upd);}});
+  upd();
+})();
+/* ===== Feedback: rating + local save + WhatsApp (fake submit nahi) ===== */
+(function(){
+  var rating=0;
+  document.querySelectorAll('#fbStars button').forEach(function(b){
+    b.addEventListener('click',function(){rating=+b.dataset.v;
+      document.querySelectorAll('#fbStars button').forEach(function(x){
+        x.classList.toggle('on',+x.dataset.v<=rating);});});});
+  function text(){return 'Chart Vacancy Finder feedback'+(rating?' · '+rating+'/5 star':'')+
+    (document.getElementById('fbText').value.trim()?'\n'+document.getElementById('fbText').value.trim():'');}
+  document.getElementById('fbSave').onclick=function(){
+    try{var all=JSON.parse(localStorage.getItem('cv-feedback')||'[]');
+      all.push({rating:rating,text:document.getElementById('fbText').value.trim(),at:new Date().toISOString()});
+      localStorage.setItem('cv-feedback',JSON.stringify(all));
+      document.getElementById('fbMsg').textContent='✅ Save ho gaya, dhanyavaad! Bhejna ho to WhatsApp wala button dabao.';
+    }catch(e){document.getElementById('fbMsg').textContent='Save nahi hua, WhatsApp se bhej do.';}};
+  document.getElementById('fbWhats').onclick=function(){
+    window.open('https://wa.me/?text='+encodeURIComponent(text()),'_blank');};
+  var cp=document.getElementById('copySiteLink');
+  if(cp)cp.onclick=function(){var link='https://tinyurl.com/chartvacancy';
+    if(navigator.clipboard)navigator.clipboard.writeText(link).then(function(){cp.textContent='✅ Copy ho gaya';});
+    else cp.textContent=link;};
+})();
+/* ===== Rule-based Hindi FAQ sahayak (server nahi, nakli AI nahi) ===== */
+var FAQ=[
+ {k:['chart kab','chart time','chart ban','pehla chart','final chart'],a:'Pehla chart train ke origin se nikalne ke lagbhag <b>10 ghante pehle</b> (ya pichhli raat 8 baje) banta hai, <b>final chart 30 minute pehle</b>. Apni train ka exact time aur alarm ke liye <a href="#chartalarm">🔔 Chart Alarm</a> kholo.'},
+ {k:['chance','confirm hoga','waiting','wl','rac'],a:'WL number aur class se anumaanit chance <a href="#chartalarm">🔔 Berth Chance</a> mein milta hai. <b>RAC</b> matlab baithne ki jagah pakki, berth chart/TTE se mil sakti hai. Chance anumaan hai, pakki berth chart par hi hoti hai.'},
+ {k:['khali berth','vacancy','berth dekho','seat khali'],a:'Chart banne ke baad khali berth IRCTC par dikhti hai: <a target="_blank" rel="noopener" href="https://www.irctc.co.in/online-charts/">IRCTC Charts/Vacancy kholo</a>. Pehle yahan <a href="#trainsearch">train chuno</a>, phir ek tap mein wahan pahuncho.'},
+ {k:['book','ticket','irctc'],a:'Booking hamesha IRCTC par hogi: <a target="_blank" rel="noopener" href="https://www.irctc.co.in/nget/train-search">IRCTC par ticket book karo</a>. Chart ke baad <b>current booking</b> mein khali berth mil sakti hai.'},
+ {k:['tatkal'],a:'Tatkal <b>AC subah 10 baje</b>, <b>Sleeper 11 baje</b> khulta hai (yatra se ek din pehle). Live countdown <a href="#tatkalcard">⏰ Tatkal timer</a> mein dekho.'},
+ {k:['coach','seat kahan','berth kahan','platform'],a:'Train number, coach code (jaise B4) aur seat number daalo — berth ki jagah diagram mein dikhegi: <a href="#seatfinder">🪑 Coach aur seat</a>. Platform par asal coach position display board se confirm karo.'},
+ {k:['tte'],a:'TTE se berth maangne ka poora tareeka aur bolne ki script <a href="#tteguide">🎫 TTE card</a> mein hai. Receipt (EFT) zaroor lena.'},
+ {k:['pnr','status'],a:'PNR status yahan dekho: <a target="_blank" rel="noopener" href="https://www.indianrail.gov.in/enquiry/PNR/PnrEnquiry.html?locale=en">Indian Railways PNR enquiry</a>.'},
+ {k:['live','track','kahan hai train','running'],a:'Live running status official NTES par milta hai: <a target="_blank" rel="noopener" href="https://enquiry.indianrail.gov.in/mntes/">NTES live train kholo</a>. Ye site nakli live data nahi dikhati.'},
+ {k:['refund','cancel'],a:'Chart se pehle cancel par samay ke hisab se katauti hoti hai, chart ke baad aam taur par refund nahi (TDR ke khaas case alag). Pakki jaankari IRCTC par dekho, saransh <a href="#guidecard">📚 Guide</a> mein hai.'},
+ {k:['quota','vikalp'],a:'<b>GN</b> General · <b>TQ</b> Tatkal · <b>PT</b> Premium Tatkal · <b>LD</b> Ladies · <b>SS</b> Senior Citizen. <b>Vikalp</b> mein seat na mile to dusri train mein confirm seat mil sakti hai. Detail <a href="#guidecard">📚 Guide</a> mein hai.'},
+ {k:['kiraya','fare','price'],a:'Kiraya official enquiry par dekho: <a target="_blank" rel="noopener" href="https://www.indianrail.gov.in/enquiry/FARE/FareEnquiry.html?locale=en">Fare enquiry kholo</a>.'}
+];
+var QUICK=['Chart kab banega?','WL confirm hoga?','Khali berth kaise dekhoon?','Tatkal kab khulta hai?','Coach-seat kahan hai?','TTE se berth kaise maangoon?'];
+function chatAdd(html,me){var log=document.getElementById('chatlog');
+  var d=document.createElement('div');d.className='msg '+(me?'me':'bot');d.innerHTML=html;
+  log.appendChild(d);log.scrollTop=log.scrollHeight;}
+function chatAnswer(q){
+  var s=q.toLowerCase();
+  for(var i=0;i<FAQ.length;i++){for(var j=0;j<FAQ[i].k.length;j++){
+    if(s.indexOf(FAQ[i].k[j])>-1)return FAQ[i].a;}}
+  return 'Ye sawal meri samajh se bahar hai 🙏 Neeche wale sawal dabao, ya <a href="#guidecard">📚 Guide</a> kholo. Train, chart, WL, Tatkal, coach-seat, TTE — in par main turant jawab deta hoon.';
+}
+function openChat(){var box=document.getElementById('chatbox');box.classList.add('open');
+  if(!box.dataset.ready){box.dataset.ready='1';
+    chatAdd('Namaste! 🙏 Main Chart Sahayak hoon. Chart, waiting list, khali berth, Tatkal ya coach-seat par sawal puchho.',false);
+    var qq=document.getElementById('quickqs');
+    QUICK.forEach(function(q){var b=document.createElement('button');b.type='button';b.textContent=q;
+      b.onclick=function(){chatAdd(q,true);setTimeout(function(){chatAdd(chatAnswer(q),false);},250);};
+      qq.appendChild(b);});}
+  document.getElementById('chatInput').focus();}
+function closeChat(){document.getElementById('chatbox').classList.remove('open');}
+document.getElementById('chatForm').addEventListener('submit',function(e){
+  e.preventDefault();var inp=document.getElementById('chatInput');var q=inp.value.trim();
+  if(!q)return;chatAdd(q.replace(/</g,'&lt;'),true);inp.value='';
+  setTimeout(function(){chatAdd(chatAnswer(q),false);},250);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeChat();});
+</script>
+</body></html>
