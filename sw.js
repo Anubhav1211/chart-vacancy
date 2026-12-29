@@ -1,4 +1,4 @@
-const C='cv-v1';
+const C='cv-v2';
 addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(['./','index.html','manifest.json','icon.svg'])).then(()=>skipWaiting())));
 addEventListener('activate',e=>e.waitUntil(clients.claim()));
 addEventListener('fetch',e=>{

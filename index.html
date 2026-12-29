@@ -39,6 +39,33 @@ h2{margin:4px 0 10px}.muted{color:#5a6b8c;font-size:14px}.row{display:flex;gap:8
 .eng{background:#37474f}.gen{background:#78909c}.slc{background:#0a9d58}.acc{background:#0b5cad}.pc{background:#e91e63}.grd{background:#5d4037}
 .seatres{background:#eef6ff;border:2px solid #0b5cad;border-radius:14px;padding:13px;margin-top:10px}
 .berth.me{outline:4px solid #ffc400;transform:scale(1.06)}
+.seatgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.seatgrid>*{min-width:0}
+.seatgrid input{font-size:22px;font-weight:800;text-align:center;padding:16px 8px;letter-spacing:1px}
+.bigres{background:#eef6ff;border:3px solid #0b5cad;border-radius:16px;padding:16px;margin-top:12px}
+.bigres.err{background:#fff4e5;border-color:#ff8f00}
+.bigres .who{font-size:15px;font-weight:700;color:#0b5cad}
+.bigres .berthname{font-size:30px;font-weight:900;line-height:1.15;margin:4px 0}
+.bigres .where{font-size:16px;margin:8px 0}
+.stacks{display:grid;grid-template-columns:1fr 40px 1fr;gap:8px;margin:12px 0 4px;align-items:stretch}
+.stack{display:flex;flex-direction:column;gap:6px}
+.stack .cap{font-size:12px;font-weight:800;color:#5a6b8c;text-align:center}
+.berth2{border-radius:10px;padding:11px 6px;text-align:center;font-weight:800;font-size:15px;border:2px solid transparent}
+.berth2 small{display:block;font-size:11px;font-weight:700;opacity:.85}
+.b-lb{background:#d9f2e3;color:#065f36}.b-mb{background:#dbeafe;color:#0b3d73}.b-ub{background:#f3e8ff;color:#581c87}
+.b-slb{background:#ffe4ec;color:#9d174d}.b-sub{background:#ffedd5;color:#9a3412}
+.b-win{background:#d9f2e3;color:#065f36}.b-mid{background:#dbeafe;color:#0b3d73}.b-ais{background:#ffedd5;color:#9a3412}
+.berth2.me{background:#ffc400;color:#231900;border-color:#231900;box-shadow:0 0 0 3px #ffc40066}
+.aislecol{border:2px dashed #b6c8e8;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#5a6b8c;font-weight:800;font-size:12px;writing-mode:vertical-rl;letter-spacing:2px;padding:6px 0}
+.chairrow{display:flex;gap:6px;align-items:stretch;margin:12px 0 4px}
+.chairrow .berth2{flex:1;min-width:0;font-size:14px;padding:10px 2px}
+.chairrow .gap{flex:0 0 34px;border:2px dashed #b6c8e8;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#5a6b8c;font-weight:800;font-size:11px;writing-mode:vertical-rl}
+.baybar{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:8px 0}
+.bayseg{flex:1 1 30px;min-width:30px;text-align:center;background:#e3efff;color:#0b3d73;border-radius:8px;padding:7px 2px;font-weight:800;font-size:13px}
+.bayseg.me{background:#ffc400;color:#231900;outline:2px solid #231900}
+.door{font-size:18px;flex:0 0 auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.legend span{border-radius:999px;padding:5px 11px;font-size:13px;font-weight:800}
+.strip div.on{outline:4px solid #ffc400;transform:scale(1.07)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <header><h1>🚂 Chart Vacancy Finder</h1><p>Chart banne ke baad khali berth dekho, ek tap mein IRCTC par book karo</p></header>
@@ -69,16 +96,19 @@ h2{margin:4px 0 10px}.muted{color:#5a6b8c;font-size:14px}.row{display:flex;gap:8
 <div id="break"></div>
 
 <div class="card" id="seatfinder"><h2>🧭 Coach aur seat kahan hai?</h2>
-<p class="muted">Ticket par likha coach code (jaise <b>B4, S7, A1, C2</b>) aur seat/berth number daalo — class, berth type aur coach ke andar ki jagah bata denge.</p>
-<div class="grid"><div><label>Coach code</label><input id="coachcode" placeholder="Jaise B4 ya S7" autocomplete="off" style="text-transform:uppercase"></div>
-<div><label>Seat / berth number</label><input id="seatno" placeholder="Jaise 23" inputmode="numeric"></div></div>
+<p class="muted">Ticket par likha coach code aur seat number daalo — ek nazar mein pata chalega berth kaunsi hai aur coach ke andar kahan padegi.</p>
+<div class="seatgrid">
+<div><label for="coachcode">Coach code</label><input id="coachcode" placeholder="B4" autocomplete="off" autocapitalize="characters" maxlength="6" style="text-transform:uppercase"></div>
+<div><label for="seatno">Seat / berth number</label><input id="seatno" placeholder="23" inputmode="numeric" autocomplete="off" maxlength="3"></div>
+</div>
 <button class="btn yellow" id="findseat">🪑 Meri seat dekho</button>
+<div class="chips" id="seatexamples"></div>
 <div id="seatresult"></div>
 <h3 style="margin:18px 0 4px">🚂 Coach train mein kahan hota hai? (aam kram)</h3>
-<div class="strip"><div class="eng">🚂<br>Engine</div><div class="gen">GEN<br>General</div><div class="slc">S1–S…<br>Sleeper</div><div class="pc">PC<br>Pantry</div><div class="acc">B / M<br>3A · 3E</div><div class="acc">A<br>2A</div><div class="acc">H<br>1A</div><div class="gen">GEN<br>General</div><div class="grd">Guard<br>van</div></div>
-<p class="muted">Ye sirf aam kram hai — asal coach position har train aur direction mein badal sakti hai, aur coach number badhne ka matlab usi class ke block mein aage badhna hai. Platform par <b>coach position display board / announcement</b> se pakka confirm karo; wahi batayega coach engine ki taraf hai ya peeche.</p>
-<h3 style="margin:16px 0 8px">🛏️ Ek bay ka berth layout (SL / 3A)</h3><div class="coach" id="coach"></div>
-<p class="muted">LB = Lower, MB = Middle, UB = Upper, SL = Side Lower, SU = Side Upper. Sleeper mein 72–80 aur 3A mein 64–72 berth hoti hain; pattern har 8 number par dohrata hai.</p></div>
+<div class="strip" id="coachstrip"><div class="eng">🚂<br>Engine</div><div class="gen" data-block="gen">GEN<br>General</div><div class="slc" data-block="S">S1, S2…<br>Sleeper</div><div class="pc">PC<br>Pantry</div><div class="acc" data-block="B">B / M<br>3A · 3E</div><div class="acc" data-block="A">A<br>2A</div><div class="acc" data-block="H">H<br>1A</div><div class="acc" data-block="C">C / E / D<br>Chair Car</div><div class="gen" data-block="gen">GEN<br>General</div><div class="grd">Guard<br>van</div></div>
+<p class="muted">Ye sirf aam kram hai — asal coach position har train aur direction mein badal sakti hai (train ulta chale to kram ulta ho jata hai). Platform par <b>coach position display board / announcement</b> se pakka confirm karo; wahi batayega coach engine ki taraf hai ya peeche. Upar apna coach daalne par uska block peela highlight ho jayega.</p>
+<div class="legend"><span class="b-lb">LB · Neeche wali</span><span class="b-mb">MB · Beech wali</span><span class="b-ub">UB · Upar wali</span><span class="b-slb">SL · Side neeche</span><span class="b-sub">SU · Side upar</span></div>
+<p class="muted">Sleeper mein 72–80, 3A mein 64–72, 2A mein 46–54 berth hoti hain. Berth ka pattern har bay mein dohrata hai — SL/3A mein 8, 2A mein 6 berth ka bay hota hai.</p></div>
 
 <div class="card"><h2>📚 Class code guide</h2><p><b>SL</b> Sleeper · <b>3A</b> Third AC · <b>2A</b> Second AC · <b>1A</b> First AC · <b>CC</b> Chair Car · <b>FC</b> First Class</p>
 <h2>WL aur Vikalp kya hai?</h2><p><b>WL (Waiting List)</b> matlab seat pakki nahi, chart banne par confirm ho sakti hai. <b>Vikalp</b> IRCTC ka option hai jisme seat na mile to dusri train mein confirm seat mil sakti hai — booking ke time IRCTC par chun sakte ho.</p>
@@ -118,8 +148,6 @@ function init(){
  popular.forEach(p=>{const b=document.createElement('button');b.className='chip';b.textContent=p[0]+' → '+p[1];
   b.onclick=()=>setRoute(p[2],p[3]);$('popular').appendChild(b);});
  renderSaved();
- const berths=[['LB','lb'],['MB','mb'],['UB','ub'],['SL','slb'],['LB','lb'],['MB','mb'],['UB','ub'],['SU','sub']];
- $('coach').innerHTML=berths.map((b,i)=>`<div class="berth ${b[1]}">${i+1} ${b[0]}</div>`).join('');
 }
 function setRoute(f,t){fromCode=f;toCode=t;
  const fn=D.stations.find(s=>s[0]===f),tn=D.stations.find(s=>s[0]===t);
@@ -273,71 +301,177 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$
 $('install').onclick=async()=>{if(deferredPrompt){deferredPrompt.prompt();deferredPrompt=null;$('install').style.display='none';}};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 
-// Coach + seat finder
-const COACHMAP=[
- [/^(HA|AB)/,'Composite coach (1A+2A ya 2A+3A)','composite',0],
- [/^SE/,'Sleeper (SL)','bay8',80],[/^S/,'Sleeper (SL)','bay8',80],
- [/^BE/,'AC 3-Tier (3A)','bay8',72],[/^B/,'AC 3-Tier (3A)','bay8',72],
- [/^M/,'AC 3-Tier Economy (3E)','bay8',83],
- [/^AE/,'AC 2-Tier (2A)','bay6',54],[/^A/,'AC 2-Tier (2A)','bay6',54],
- [/^H/,'First AC (1A)','cabin',24],
- [/^CE/,'AC Chair Car (CC)','cc',78],[/^C/,'AC Chair Car (CC)','cc',78],
- [/^E/,'Executive Chair Car (EC)','ec',56],
- [/^D/,'Second Sitting (2S)','2s',108],
- [/^(GEN|GS|G)/,'General (unreserved)','gen',0]];
-const BERTH8=[['LB','Lower berth','lb'],['MB','Middle berth','mb'],['UB','Upper berth','ub'],['LB','Lower berth','lb'],['MB','Middle berth','mb'],['UB','Upper berth','ub'],['SL','Side Lower berth','slb'],['SU','Side Upper berth','sub']];
-const BERTH6=[['LB','Lower berth','lb'],['UB','Upper berth','ub'],['LB','Lower berth','lb'],['UB','Upper berth','ub'],['SL','Side Lower berth','slb'],['SU','Side Upper berth','sub']];
-function bayDiagram(start,pattern,seat,max){
- return '<div class="coach" style="margin-top:10px">'+pattern.map((b,i)=>{
-  const n=start+i;if(max&&n>max)return '<div></div>';return `<div class="berth ${b[2]} ${n===seat?'me':''}">${n} ${b[0]}</div>`;}).join('')+'</div>'+
- '<p class="muted">Peeli outline wali aapki berth hai. Darwaza coach ke dono siron par hota hai.</p>';}
-function rowDiagram(start,labels,seat,max){
- const cols=labels.length;
- return `<div class="coach" style="grid-template-columns:repeat(${cols},1fr);margin-top:10px">`+labels.map((b,i)=>{
-  const n=start+i;if(max&&n>max)return '<div></div>';return `<div class="berth ${b[1]} ${n===seat?'me':''}">${n}<br>${b[0]}</div>`;}).join('')+'</div>'+
- '<p class="muted">Peeli outline wali aapki seat hai. Window/aisle ki taraf train ki direction se ulta bhi ho sakta hai.</p>';}
-function coachZone(seat,max){
- const r=seat/max;
- if(r<=0.18)return 'coach ke <b>shuru wale sire</b> ke paas — darwaza aur washroom nazdeek honge';
- if(r>=0.82)return 'coach ke <b>aakhri sire</b> ke paas — darwaza aur washroom nazdeek honge';
- if(r>=0.38&&r<=0.62)return 'coach ke <b>beech mein</b> — darwaze se door, aam taur par sabse shaant hissa';
- return r<0.5?'coach ke <b>shuru wale aadhe hisse</b> mein':'coach ke <b>aakhri aadhe hisse</b> mein';}
-$('findseat').onclick=()=>{
- const code=$('coachcode').value.trim().toUpperCase().replace(/[\s-]/g,'');
- const seat=parseInt($('seatno').value,10);
+// Coach + seat finder (dobara banaya gaya — saaf diagram, sahi parsing)
+const COACH_TYPES=[
+ {re:/^(HA|AB)\d*$/,cls:'Composite coach (1A+2A ya 2A+3A)',kind:'composite',block:'A',
+  pos:'Ye coach AC block mein hota hai, aam taur par 2A/3A coachon ke beech.'},
+ {re:/^SE?\d+$/,cls:'Sleeper (SL)',kind:'bay8',max:80,units:10,block:'S',
+  pos:'Sleeper coach aam taur par train ke ek hisse mein ek saath hote hain — S1, S2… ka kram usi block ke andar badhta hai.'},
+ {re:/^BE?\d+$/,cls:'AC 3-Tier (3A)',kind:'bay8',max:72,units:9,block:'B',
+  pos:'3A coach Pantry ke aas-paas wale AC block mein hote hain — B1, B2… ka kram usi block ke andar badhta hai.'},
+ {re:/^M\d+$/,cls:'AC 3-Tier Economy (3E)',kind:'bay8',max:83,units:11,block:'B',
+  pos:'3E coach AC block mein 3A coachon ke saath hote hain.'},
+ {re:/^AE?\d+$/,cls:'AC 2-Tier (2A)',kind:'bay6',max:54,units:9,block:'A',
+  pos:'2A coach AC block mein 3A ke baad aate hain.'},
+ {re:/^H\d+$/,cls:'First AC (1A)',kind:'cabin',max:24,block:'H',
+  pos:'1A coach aam taur par AC block ke sire par hota hai.'},
+ {re:/^CE?\d+$/,cls:'AC Chair Car (CC)',kind:'chair',per:5,max:78,units:16,block:'C',
+  pos:'Chair Car coach din wali train (Shatabdi/Vande Bharat jaisi) ke beech wale hisse mein hote hain.'},
+ {re:/^E\d+$/,cls:'Executive Chair Car (EC)',kind:'chair',per:4,max:56,units:14,block:'C',
+  pos:'Executive coach chair-car train ke beech wale hisse mein hota hai.'},
+ {re:/^D\d+$/,cls:'Second Sitting (2S)',kind:'chair',per:6,max:108,units:18,block:'C',
+  pos:'2S coach aam taur par train ke beech wale hisse mein, General coachon ke baad hote hain.'},
+ {re:/^(GEN|GS|G)\d*$/,cls:'General (unreserved)',kind:'gen',block:'gen',
+  pos:'General coach aam taur par train ke dono siron par hote hain — engine ke peeche aur guard van se pehle.'}];
+const BERTH8=[['LB','Neeche wali berth','lb','Baithne ke liye bhi sabse aaramdayak'],
+ ['MB','Beech wali berth','mb','Raat ko khulti hai, din mein band karke baitha jata hai'],
+ ['UB','Upar wali berth','ub','Chadhna padega, lekin din bhar let sakte ho'],
+ ['LB','Neeche wali berth','lb','Baithne ke liye bhi sabse aaramdayak'],
+ ['MB','Beech wali berth','mb','Raat ko khulti hai, din mein band karke baitha jata hai'],
+ ['UB','Upar wali berth','ub','Chadhna padega, lekin din bhar let sakte ho'],
+ ['SL','Side neeche wali berth','slb','Gallery ke saath, khidki ke paas — akele yatra ke liye best'],
+ ['SU','Side upar wali berth','sub','Gallery ke saath upar wali — chadhna padega']];
+const BERTH6=[['LB','Neeche wali berth','lb','Baithne ke liye bhi sabse aaramdayak'],
+ ['UB','Upar wali berth','ub','Chadhna padega, lekin din bhar let sakte ho'],
+ ['LB','Neeche wali berth','lb','Baithne ke liye bhi sabse aaramdayak'],
+ ['UB','Upar wali berth','ub','Chadhna padega, lekin din bhar let sakte ho'],
+ ['SL','Side neeche wali berth','slb','Gallery ke saath, khidki ke paas — akele yatra ke liye best'],
+ ['SU','Side upar wali berth','sub','Gallery ke saath upar wali — chadhna padega']];
+const CHAIR={5:[['Window','Khidki wali seat','win','Bahar ka nazara milega'],
+  ['Middle','Beech wali seat','mid','Dono taraf yatri honge'],
+  ['Aisle','Gallery wali seat','ais','Raste ke saath — uthna-baithna asaan'],
+  ['Aisle','Gallery wali seat','ais','Raste ke saath — uthna-baithna asaan'],
+  ['Window','Khidki wali seat','win','Bahar ka nazara milega']],
+ 4:[['Window','Khidki wali seat','win','Bahar ka nazara milega'],
+  ['Aisle','Gallery wali seat','ais','Raste ke saath — uthna-baithna asaan'],
+  ['Aisle','Gallery wali seat','ais','Raste ke saath — uthna-baithna asaan'],
+  ['Window','Khidki wali seat','win','Bahar ka nazara milega']],
+ 6:[['Window','Khidki wali seat','win','Bahar ka nazara milega'],
+  ['Middle','Beech wali seat','mid','Dono taraf yatri honge'],
+  ['Aisle','Gallery wali seat','ais','Raste ke saath — uthna-baithna asaan'],
+  ['Aisle','Gallery wali seat','ais','Raste ke saath — uthna-baithna asaan'],
+  ['Middle','Beech wali seat','mid','Dono taraf yatri honge'],
+  ['Window','Khidki wali seat','win','Bahar ka nazara milega']]};
+
+function parseCoach(raw){
+ let code=String(raw||'').trim().toUpperCase().replace(/[\s]/g,'');
+ if(!code)return{error:'Coach code daalo — ticket par coach ke saamne likha hota hai, jaise <b>B4</b> ya <b>S7</b>.'};
+ const rev=code.match(/^(\d+)([A-Z]+)$/);
+ if(rev)code=rev[2]+rev[1];                       // 4B -> B4
+ code=code.replace(/-/g,'');                      // B-4 -> B4
+ if(/^\d+$/.test(code))return{error:'Sirf number se coach nahi pehchana jayega — letter bhi likho, jaise <b>S'+code+'</b> ya <b>B'+code+'</b>.'};
+ const hit=COACH_TYPES.find(c=>c.re.test(code));
+ if(!hit){
+  if(/^[A-Z]+$/.test(code))return{error:'Coach code mein number bhi hota hai — jaise <b>'+code+'1</b>, <b>'+code+'2</b>. Ticket par pura code dekho.'};
+  return{error:'"<b>'+code+'</b>" coach code pehchana nahi gaya. Aam code hain: <b>S7</b> Sleeper, <b>B4</b> 3A, <b>M2</b> 3E, <b>A1</b> 2A, <b>H1</b> 1A, <b>C2</b> Chair Car, <b>D5</b> 2S.'};}
+ return{code,type:hit};
+}
+function zoneText(unit,units,label){
+ const doorDist=Math.min(unit,units-unit+1);
+ let jagah;
+ if(doorDist===1)jagah='coach ke <b>sire par, darwaze aur washroom ke bilkul paas</b>';
+ else if(doorDist===2)jagah='coach ke <b>sire ke paas</b> — darwaza nazdeek padega';
+ else if(unit>units/3&&unit<units*2/3)jagah='coach ke <b>beech mein</b> — darwaze se door, aam taur par sabse shaant hissa';
+ else jagah=unit<=units/2?'coach ke <b>pehle aadhe hisse</b> mein (chhote number wali taraf)':'coach ke <b>aakhri aadhe hisse</b> mein (bade number wali taraf)';
+ return label+' <b>'+unit+'</b> (kul lagbhag '+units+' '+label+' mein se) — '+jagah+
+  (doorDist>1?', sabse paas wale darwaze se lagbhag <b>'+doorDist+' '+label+'</b> andar':'')+'.';
+}
+function seatInfo(coachRaw,seatRaw){
+ // "B4/23" ya "B4-23" ek hi box mein likha ho to alag kar lo
+ const combo=String(coachRaw||'').trim().toUpperCase().match(/^([A-Z]+\d+)[\/-](\d+)$/);
+ if(combo&&!String(seatRaw||'').trim()){coachRaw=combo[1];seatRaw=combo[2];}
+ const p=parseCoach(coachRaw);
+ if(p.error)return{ok:false,error:p.error};
+ const{code,type}=p;
+ const seatStr=String(seatRaw||'').trim();
+ const seat=seatStr===''?null:Number(seatStr);
+ if(seatStr!==''&&(!Number.isInteger(seat)||seat<1))
+  return{ok:false,error:'Seat number sirf ank mein daalo, jaise <b>23</b>.'};
+ const base={ok:true,code,seat,cls:type.cls,kind:type.kind,block:type.block,pos:type.pos};
+ if(type.kind==='gen')return{...base,berthName:'General coach',
+  desc:'General coach mein seat number nahi hota — jo jagah mile wahi seat hai. Bheed zyada ho to agla General coach dusre sire par bhi hota hai.'};
+ if(seat===null)return{ok:false,error:'Seat / berth number bhi daalo — ticket par coach code ke baad likha hota hai, jaise <b>'+code+' · 23</b>.'};
+ if(type.kind==='composite')return{...base,berthName:'Mila-jula coach',
+  desc:'Ye coach do class ka mila hua hai. Aapki berth kis hisse mein hai aur Lower hai ya Upper, ye ticket/chart par likha hota hai — wahi final hai.'};
+ if(type.max&&seat>type.max)return{ok:false,error:'<b>'+code+'</b> ('+type.cls+') mein aam taur par zyada se zyada <b>'+type.max+'</b> seat/berth hoti hain, lekin aapne <b>'+seat+'</b> daala hai. Ticket par coach code aur number dobara check karo.'};
+ if(type.kind==='cabin')return{...base,berthName:'Cabin / Coupe',
+  desc:'1A mein band cabin (4 berth) ya coupe (2 berth) hota hai. Kaunsa cabin aur Lower/Upper milega, ye chart banne par allot hota hai aur ticket par likha aata hai. Coach mein attendant aapko cabin tak le jayega.'};
+ if(type.kind==='bay8'||type.kind==='bay6'){
+  const pattern=type.kind==='bay8'?BERTH8:BERTH6,per=pattern.length;
+  const bay=Math.ceil(seat/per);
+  if(type.kind==='bay8'&&seat>80)return{...base,berthName:'Aakhri hisse ki berth',unit:bay,units:type.units,unitLabel:'bay',
+   desc:'Ye 3E coach ke aakhri chhote hisse ki berth hai, darwaze ke bilkul paas padegi. Lower/Middle/Upper ticket par likha hoga.',
+   where:zoneText(bay,type.units,'bay')};
+  const b=pattern[(seat-1)%per];
+  return{...base,berthName:b[1],berthCode:b[0],desc:b[3],unit:bay,units:type.units,unitLabel:'bay',
+   where:zoneText(bay,type.units,'bay'),pattern,start:(bay-1)*per+1,max:type.max};}
+ if(type.kind==='chair'){
+  const pattern=CHAIR[type.per],row=Math.ceil(seat/type.per),b=pattern[(seat-1)%type.per];
+  return{...base,berthName:b[1],berthCode:b[0],desc:b[3],unit:row,units:type.units,unitLabel:'row',
+   where:zoneText(row,type.units,'row'),pattern,start:(row-1)*type.per+1,max:type.max,per:type.per};}
+ return{ok:false,error:'Kuch gadbad hui, dobara try karo.'};
+}
+function stackHtml(title,items,start,seat,max){
+ return '<div class="stack"><div class="cap">'+title+'</div>'+items.map((b,i)=>{
+  const n=start+i;
+  if(max&&n>max)return '<div class="berth2" style="background:#eef2f8;color:#9db2d0">—</div>';
+  return '<div class="berth2 b-'+b[2]+(n===seat?' me':'')+'">'+n+' '+b[0]+(n===seat?'<small>★ Aapki berth</small>':'')+'</div>';
+ }).join('')+'</div>';
+}
+function diagramHtml(info){
+ if(info.pattern&&info.unitLabel==='bay'){
+  const per=info.pattern.length,half=per===8?3:2;
+  return '<div class="stacks" style="grid-template-columns:1fr 1fr 40px 1fr">'+
+   stackHtml('Ek taraf',info.pattern.slice(0,half),info.start,info.seat,info.max)+
+   stackHtml('Saamne wali taraf',info.pattern.slice(half,half*2),info.start+half,info.seat,info.max)+
+   '<div class="aislecol">GALLERY · RASTA</div>'+
+   stackHtml('Side · khidki',info.pattern.slice(half*2),info.start+half*2,info.seat,info.max)+
+   '</div><p class="muted">Upar se dekha hua bay ka naksha hai. Ek hi khane mein upar-neeche wali berth ek ke upar ek hoti hain (LB sabse neeche, UB sabse upar). Peeli wali aapki berth hai.</p>';
+ }
+ if(info.pattern&&info.unitLabel==='row'){
+  const per=info.per,left=Math.ceil(per/2);
+  const cell=(b,i)=>{const n=info.start+i;
+   if(info.max&&n>info.max)return '<div class="berth2" style="background:#eef2f8;color:#9db2d0">—</div>';
+   return '<div class="berth2 b-'+b[2]+(n===info.seat?' me':'')+'">'+n+'<small>'+b[0]+'</small>'+(n===info.seat?'<small>★ Aapki seat</small>':'')+'</div>';};
+  return '<div class="chairrow">'+info.pattern.slice(0,left).map(cell).join('')+
+   '<div class="gap">RASTA</div>'+info.pattern.slice(left).map((b,i)=>cell(b,left+i)).join('')+
+   '</div><p class="muted">Row ka naksha hai — beech mein rasta (gallery) hai, dono sire khidki hain. Peeli wali aapki seat hai. Khidki kis taraf padegi ye train ki direction se ulta bhi ho sakta hai.</p>';
+ }
+ return '';
+}
+function unitBarHtml(info){
+ if(!info.units)return '';
+ let segs='';
+ for(let i=1;i<=info.units;i++)segs+='<div class="bayseg'+(i===info.unit?' me':'')+'">'+i+'</div>';
+ return '<p class="muted" style="margin:12px 0 2px"><b>Coach ke andar jagah</b> — ek sire se dusre sire tak '+info.unitLabel+' number:</p>'+
+  '<div class="baybar"><span class="door" title="Darwaza">🚪</span>'+segs+'<span class="door" title="Darwaza">🚪</span></div>'+
+  '<p class="muted">🚪 = darwaza aur washroom. Peela wala aapka '+info.unitLabel+' hai. Kaunsa sira engine ki taraf hoga, ye train ki direction par hai.</p>';
+}
+function findSeat(){
+ const info=seatInfo($('coachcode').value,$('seatno').value);
  const out=$('seatresult');
- if(!code||!seat||seat<1){out.innerHTML='<div class="seatres">Coach code aur seat number dono daalo, jaise <b>B4</b> aur <b>23</b>.</div>';return;}
- const hit=COACHMAP.find(c=>c[0].test(code));
- if(!hit){out.innerHTML='<div class="seatres">Ye coach code pehchana nahi gaya. Ticket par likha code daalo — jaise S7, B4, M2, A1, H1, C3, D5.</div>';return;}
- const[,cls,kind,max]=hit;
- let html=`<div class="seatres"><b style="font-size:18px">${code} · Seat ${seat}</b><br>Class: <b>${cls}</b>`;
- if(kind==='gen'){html+='<br>General coach mein seat number nahi hota — jo jagah mile wahi seat hai. Coach aam taur par train ke dono siron par hota hai.';}
- else if(kind==='composite'){html+='<br>Ye mila-jula coach hai; seat kis hisse (1A/2A ya 2A/3A) mein hai ye ticket/chart par likha hota hai. Berth type ticket par LB/UB dekh kar confirm karo.';}
- else if(kind==='cabin'){html+='<br>1A mein band cabin (4 berth) ya coupe (2 berth) hota hai. Cabin letter aur Lower/Upper chart banne par allot hota hai aur ticket par likha aata hai — number se pakka nahi kaha ja sakta. Coach mein attendant se apna cabin puchh lena.';}
- else if(seat>max){html+=`<br>⚠️ Is class ke coach mein aam taur par zyada se zyada <b>${max}</b> seat/berth hoti hain — ticket par coach code aur number dobara check karo.`;}
- else if(kind==='bay8'){
-  if(seat>80){html+='<br>Ye 3E coach ke aakhri chhote hisse ki berth hai; berth type ticket par likha hoga (LB/MB/UB). Darwaze ke bilkul paas padegi.';}
-  else{const b=BERTH8[(seat-1)%8],bay=Math.ceil(seat/8);
-   html+=`<br>Berth: <b>${b[1]} (${b[0]})</b> · Bay number <b>${bay}</b><br>Jagah: ${coachZone(seat,max)}.`+
-   ((b[0]==='SL'||b[0]==='SU')?'<br>Side berth gallery (aisle) ke saath wali khidki ki taraf hoti hai.':'<br>Main bay ki berth hai, saamne wali berthon ke saamne.')+
-   bayDiagram((bay-1)*8+1,BERTH8,seat,max);}}
- else if(kind==='bay6'){const b=BERTH6[(seat-1)%6],bay=Math.ceil(seat/6);
-  html+=`<br>Berth: <b>${b[1]} (${b[0]})</b> · Bay number <b>${bay}</b> (2A mein middle berth nahi hoti)<br>Jagah: ${coachZone(seat,max)}.`+
-  bayDiagram((bay-1)*6+1,BERTH6,seat,max);}
- else if(kind==='cc'){const labels=[['Window','lb'],['Middle','mb'],['Aisle','ub'],['Aisle','ub'],['Window','lb']];
-  const row=Math.ceil(seat/5),b=labels[(seat-1)%5];
-  html+=`<br>Seat: <b>${b[0]} seat</b> · Row number <b>${row}</b> (3+2 seating)<br>Jagah: ${coachZone(seat,max)}.`+
-  rowDiagram((row-1)*5+1,labels,seat,max);}
- else if(kind==='ec'){const labels=[['Window','lb'],['Aisle','ub'],['Aisle','ub'],['Window','lb']];
-  const row=Math.ceil(seat/4),b=labels[(seat-1)%4];
-  html+=`<br>Seat: <b>${b[0]} seat</b> · Row number <b>${row}</b> (2+2 seating)<br>Jagah: ${coachZone(seat,max)}.`+
-  rowDiagram((row-1)*4+1,labels,seat,max);}
- else if(kind==='2s'){const labels=[['Window','lb'],['Middle','mb'],['Aisle','ub'],['Aisle','ub'],['Middle','mb'],['Window','lb']];
-  const row=Math.ceil(seat/6),b=labels[(seat-1)%6];
-  html+=`<br>Seat: <b>${b[0]} seat</b> · Row number <b>${row}</b> (3+3 seating)<br>Jagah: ${coachZone(seat,max)}.`+
-  rowDiagram((row-1)*6+1,labels,seat,max);}
- html+='<br><span class="muted">Standard layout ke hisab se hai; kuch khaas coach mein fark ho sakta hai — ticket par likha berth type hi final hai.</span></div>';
- out.innerHTML=html;};
+ document.querySelectorAll('#coachstrip div').forEach(d=>d.classList.remove('on'));
+ if(!info.ok){out.innerHTML='<div class="bigres err"><div class="berthname" style="font-size:20px">🤔 Samajh nahi aaya</div><p class="where">'+info.error+'</p></div>';return;}
+ if(info.code)$('coachcode').value=info.code;
+ const block=document.querySelector('#coachstrip div[data-block="'+info.block+'"]');
+ if(block)block.classList.add('on');
+ out.innerHTML='<div class="bigres">'+
+  '<div class="who">'+info.code+(info.seat?' · Seat '+info.seat:'')+' · '+info.cls+'</div>'+
+  '<div class="berthname">'+info.berthName+(info.berthCode?' <span style="font-size:18px">('+info.berthCode+')</span>':'')+'</div>'+
+  '<p class="where">'+info.desc+'</p>'+
+  (info.where?'<p class="where">📍 '+info.where+'</p>':'')+
+  diagramHtml(info)+unitBarHtml(info)+
+  '<p class="where">🚂 <b>Train mein coach ki jagah:</b> '+info.pos+' Asal position platform ke coach display board se confirm karo.</p>'+
+  '<p class="muted">Standard layout ke hisab se hai; kuch khaas coach mein fark ho sakta hai — ticket par likha berth type hi final hai.</p></div>';
+ out.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+$('findseat').onclick=findSeat;
+['coachcode','seatno'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter')findSeat();}));
+[['B4',23],['S7',8],['A1',5],['C2',14],['D5',30]].forEach(([c,s])=>{
+ const b=document.createElement('button');b.className='chip';b.textContent='Try karo: '+c+' · '+s;
+ b.onclick=()=>{$('coachcode').value=c;$('seatno').value=s;findSeat();};
+ $('seatexamples').appendChild(b);});
+
 function tatkal(){const now=new Date();const next=new Date(now);
  const slots=[[10,'AC Tatkal (2A/3A/CC)'],[11,'Sleeper Tatkal (SL)']];
  let msg='';
